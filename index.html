@@ -389,6 +389,26 @@ body.sb-lock{overflow:hidden}
 .bgm-btn{position:fixed;right:12px;bottom:14px;z-index:900;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:2px solid rgba(255,210,63,.7);border-radius:50%;padding:0;background:rgba(15,42,31,.92);color:#fff;font:700 13px/1 Barlow,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;min-height:40px}.bgm-btn span{font-size:20px}
 body.sb-lock .bgm-btn{display:none}
 .wt-bgm{flex:0 0 44px!important;padding:0!important;font-size:18px!important;background:#fff!important;border:2px solid #ffd23f!important}
+.wtabs button{font-size:14px;padding-left:4px;padding-right:4px}
+.aw-top{display:flex;align-items:center;gap:12px;margin:14px 0 10px;background:linear-gradient(110deg,#0f2a1f,#1d4a37);color:#fff;border-radius:16px;padding:12px 14px}
+.aw-top img{width:44px;height:44px;border-radius:12px;background:#fff;padding:3px}.aw-top b{display:block;font:800 20px/1.1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.02em}.aw-top span{font:500 13px Barlow,sans-serif;color:#b9d3c7}
+.aw-share{margin-left:auto;border:0;border-radius:10px;background:#25d366;color:#06301a;font:800 14px/1 Barlow,sans-serif;padding:10px 12px;min-height:40px;cursor:pointer}
+.aw-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.aw-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.aw-h{display:flex;align-items:center;gap:10px}.aw-h img{width:40px;height:40px;border-radius:10px;background:#0f2a1f;padding:3px}
+.aw-h span{font:800 11px/1 Barlow,sans-serif;letter-spacing:.2em;color:#a07d00}.aw-h h3{margin:2px 0 0;font:800 22px/1.1 'Barlow Condensed',Barlow,sans-serif;color:#0f2a1f}.aw-h em{font:700 13px 'Noto Sans Kannada',sans-serif;font-style:normal;color:#b3121f}
+.aw-hero{margin:12px 0 6px;border-radius:14px;padding:12px;background:linear-gradient(120deg,#fff4cc,#ffe48a);border:1px solid #f2c94c}
+.aw-hero.empty{background:#f3f6f4;border-color:var(--line);font:600 14px Barlow,sans-serif;color:#5d7268;text-align:center}
+.aw-crown{font:800 11px/1 Barlow,sans-serif;letter-spacing:.14em;color:#7a5b00;margin-bottom:8px}
+.aw-hn{display:flex;align-items:center;gap:10px}.aw-hn+.aw-hn{margin-top:8px}.aw-hn img{width:36px;height:42px;object-fit:cover;border-radius:8px}
+.aw-hn b{display:block;font:800 19px/1.2 Barlow,sans-serif;color:#1b1b1b}.aw-hn span{font:600 13px Barlow,sans-serif;color:#5b4a10}.aw-tie{margin:8px 0 0;font:600 12px Barlow,sans-serif;color:#7a5b00}
+.aw-list{list-style:none;margin:8px 0 0;padding:0}.aw-r{display:flex;align-items:center;gap:9px;padding:8px 2px;border-top:1px solid var(--line)}
+.aw-r.nq{opacity:.55}.aw-pos{width:22px;text-align:center;font:800 16px 'Barlow Condensed',sans-serif;color:#5d7268}.aw-r.top .aw-pos{color:#a07d00}
+.aw-r img{width:26px;height:30px;object-fit:cover;border-radius:6px}.aw-who{flex:1;min-width:0}.aw-who b{display:block;font:700 15px/1.25 Barlow,sans-serif;color:#0f2a1f}.aw-who span{font:500 12px Barlow,sans-serif;color:#7d8f87}
+.aw-st{text-align:center;min-width:46px}.aw-st b{display:block;font:800 17px/1 'Barlow Condensed',sans-serif;color:#0f2a1f}.aw-st b.pos{color:#1a8a4a}.aw-st b.neg{color:#c0392b}.aw-st span{font:600 10px Barlow,sans-serif;color:#7d8f87;text-transform:uppercase}
+.aw-more{margin-top:6px;width:100%;border:1px solid var(--line);background:#f7faf8;border-radius:10px;padding:9px;font:700 14px Barlow,sans-serif;color:#0f2a1f;cursor:pointer;min-height:40px}
+.aw-crit{margin:8px 0 0;font:500 12px Barlow,sans-serif;color:#7d8f87}
+@media(max-width:400px){.aw-grid{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -705,9 +725,10 @@ function liveBoard(live,focus){lbTid=focus&&(focus.ev||focus.id)||null;let rk=nu
 let wTab='live';
 function tabView(){if(!isTourEv())return watchView();
  const live=matches.filter(m=>m.status==='live').length,done=matches.filter(m=>m.status==='done').length;
- const tabs=`<nav class="wtabs" role="tablist">${[['live',`${live?'<i class="wt-dot"></i>':''}Live${live?` <em>${live}</em>`:''}`],['results',`Results${done?` <em>${done}</em>`:''}`],['table','Points table']].map(([k,l])=>`<button role="tab" data-wtab="${k}" aria-selected="${wTab===k}" class="${wTab===k?'on':''}">${l}</button>`).join('')}${bgmTabBtn()}</nav>`;
+ const tabs=`<nav class="wtabs" role="tablist">${[['live',`${live?'<i class="wt-dot"></i>':''}Live${live?` <em>${live}</em>`:''}`],['results',`Results${done?` <em>${done}</em>`:''}`],['table','Table'],['awards','Toppers']].map(([k,l])=>`<button role="tab" data-wtab="${k}" aria-selected="${wTab===k}" class="${wTab===k?'on':''}">${l}</button>`).join('')}${bgmTabBtn()}</nav>`;
  if(wTab==='results')return tabs+resultsList();
  if(wTab==='table')return tabs+`<div class="stack">${resultsBlock(false)}</div>`;
+ if(wTab==='awards')return tabs+awardsView();
  return tabs+liveOnly()}
 function isTourEv(){return !!EV&&(TEAMS.length>1||(EV.teams||[]).length>1)}
 function liveOnly(){const live=matches.filter(m=>m.status==='live').sort((a,b)=>String(a.court).localeCompare(String(b.court)));
@@ -876,6 +897,37 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bgm]');if(
  if(a==='go'||a==='quiet'){bgm.gated=true;document.getElementById('bgmGate')?.remove();if(a==='go'){bgmSetPref(true);bgmStart()}else bgmSetPref(false);render()}
  else if(a==='toggle'){if(bgm.playing){bgmStop();bgmSetPref(false)}else{bgmSetPref(true);bgmStart()}}});
 document.addEventListener('visibilitychange',()=>{if(!bgm.ctx)return;if(document.visibilityState==='hidden'){if(bgm.ctx.state==='running')bgm.ctx.suspend()}else if(bgm.playing)bgm.ctx.resume()});
+
+/* ---------- TENVOX Awards: live leaderboards ---------- */
+const AW_MIN=2;
+const AW_SEX={MD:'M',MS:'M',WD:'W',LD:'W',WS:'W',XD:'X'};
+function awData(){const P={},Q={};const nk=n=>String(n||'').trim().toLowerCase();
+ for(const m of matches){if(m.status!=='done'||!m.teamA||!m.teamB)continue;const k=tieOf(m).k,sx=AW_SEX[k];if(!sx)continue;const win=m.winner||(m.sA>m.sB?'A':'B');
+  for(const side of ['A','B']){const tk=side==='A'?m.teamA:m.teamB,pl=(side==='A'?m.playersA:m.playersB)||[],pf=side==='A'?m.sA:m.sB,pa=side==='A'?m.sB:m.sA,w=win===side;
+   const names=pl.filter(Boolean);
+   if(sx!=='X')for(const n of names){const key=sx+'|'+tk+'|'+nk(n);const r=P[key]||(P[key]={sx,team:tk,name:n,M:0,W:0,PF:0,PA:0});r.M++;if(w)r.W++;r.PF+=pf;r.PA+=pa}
+   if(names.length>=2){const ns=names.slice().sort((a,b)=>nk(a).localeCompare(nk(b)));const key=sx+'|'+tk+'|'+ns.map(nk).join('+');const r=Q[key]||(Q[key]={sx,team:tk,names:ns,M:0,W:0,PF:0,PA:0});r.M++;if(w)r.W++;r.PF+=pf;r.PA+=pa}}}
+ const rank=(arr,min)=>{const cmp=(a,b)=>((b.M>=min)-(a.M>=min))||b.W-a.W||(b.PF-b.PA)-(a.PF-a.PA)||b.PF-a.PF;arr.sort(cmp);let pos=0;arr.forEach((r,i)=>{if(i===0||cmp(arr[i-1],r)!==0)pos=i+1;r.pos=pos;r.ok=r.M>=min});return arr};
+ const ps=Object.values(P),qs=Object.values(Q);
+ return {man:rank(ps.filter(r=>r.sx==='M'),AW_MIN),woman:rank(ps.filter(r=>r.sx==='W'),AW_MIN),pm:rank(qs.filter(r=>r.sx==='M'),1),pw:rank(qs.filter(r=>r.sx==='W'),1),px:rank(qs.filter(r=>r.sx==='X'),1)}}
+const AW_LIST=[['man','Man of the Court','ಅಂಗಳದ ವೀರ'],['woman','Woman of the Court','ಅಂಗಳದ ವೀರಾಂಗನೆ'],['pm',"Men's Pair of the Court",''],['pw',"Women's Pair of the Court",''],['px','Mixed Pair of the Court','']];
+let awOpen={};
+function awName(r){return r.names?r.names.map(esc).join(' &amp; '):esc(r.name)}
+function awardsView(){const D=awData(),done=EV&&EV.estatus==='completed';
+ const cards=AW_LIST.filter(([k])=>k!=='px'||D.px.length).map(([k,title,kn])=>{const L=D[k];const isP=k.startsWith('p');
+  const lead=L.filter(r=>r.ok&&r.pos===1);
+  const crit=isP?'Most wins as a pair · then point difference · then points won':`Most wins (min ${AW_MIN} matches) · then point difference · then points won`;
+  const row=r=>{const T=team(r.team),pd=r.PF-r.PA;return `<li class="aw-r ${r.pos===1&&r.ok?'top':''} ${r.ok?'':'nq'}"><b class="aw-pos">${r.ok?r.pos:'–'}</b><img alt="" src="${logoOf(r.team)}"><div class="aw-who"><b>${awName(r)}</b><span>${esc(T.n)}${r.ok?'':` · needs ${AW_MIN-r.M} more match${AW_MIN-r.M>1?'es':''}`}</span></div><div class="aw-st"><b>${r.W}/${r.M}</b><span>won</span></div><div class="aw-st"><b class="${pd>0?'pos':pd<0?'neg':''}">${pd>0?'+':''}${pd}</b><span>pts diff</span></div></li>`};
+  const showAll=awOpen[k];const rows=showAll?L:L.slice(0,5);
+  const hero=lead.length?`<div class="aw-hero"><div class="aw-crown">${done?'🏆 WINNER':'👑 LEADING NOW'}</div>${lead.map(r=>`<div class="aw-hn"><img alt="" src="${logoOf(r.team)}"><div><b>${awName(r)}</b><span>${esc(team(r.team).n)} · ${r.W} win${r.W===1?'':'s'} from ${r.M} · ${r.PF-r.PA>0?'+':''}${r.PF-r.PA} points</span></div></div>`).join('')}${lead.length>1?'<p class="aw-tie">Level on every count right now</p>':''}</div>`:`<div class="aw-hero empty">${L.length?`No one has played ${AW_MIN} matches yet`:'Leaderboard opens after the first match in this category'}</div>`;
+  return `<section class="aw-card"><div class="aw-h"><img src="tenvox-mark.png" alt="TENVOX"><div><span>TENVOX</span><h3>${title}</h3>${kn&&prideOn()?`<em>${kn}</em>`:''}</div></div>${hero}
+  ${L.length?`<ol class="aw-list">${rows.map(row).join('')}</ol>${L.length>5?`<button class="aw-more" data-awmore="${k}">${showAll?'Show top 5':`Show all ${L.length}`}</button>`:''}`:''}<p class="aw-crit">${crit}</p></section>`}).join('');
+ return `<div class="aw-top"><img src="tenvox-mark.png" alt=""><div><b>TENVOX Toppers</b><span>${done?'Final results':'Live leaderboard · updates after every match'}</span></div>${D.man.length||D.woman.length?`<button class="aw-share" data-awshare>📤 Share</button>`:''}</div><div class="aw-grid">${cards}</div>`}
+function awText(){const D=awData(),done=EV&&EV.estatus==='completed';let s=`🏸 *TENVOX Toppers* · ${EV?EV.name:''}\n${done?'🏆 Winners':'👑 Leading now'}\n`;
+ for(const [k,title] of AW_LIST){const L=D[k];if(!L.length)continue;const lead=L.filter(r=>r.ok&&r.pos===1);if(!lead.length)continue;s+=`\n*TENVOX ${title}*\n`+lead.map(r=>`${r.names?r.names.join(' & '):r.name} (${team(r.team).n}) · ${r.W}/${r.M} won · ${r.PF-r.PA>0?'+':''}${r.PF-r.PA}`).join('\n')+'\n'}
+ return s+`\nLive: ${BASE}#t/${EV?EV.id:''}`}
+document.addEventListener('click',e=>{const m=e.target.closest('[data-awmore]');if(m){e.preventDefault();awOpen[m.dataset.awmore]=!awOpen[m.dataset.awmore];render();return}
+ if(e.target.closest('[data-awshare]')){e.preventDefault();window.open('https://wa.me/?text='+encodeURIComponent(awText()),'_blank')}});
 
 /* ---------- login ---------- */
 function loginView(){if(authMode==='up')return signupView();return `<div class="card stack" style="max-width:460px;margin:24px auto">${authTabs('in')}
@@ -1359,7 +1411,7 @@ app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.i
 addEventListener('beforeunload',e=>{if(edDirty){e.preventDefault();e.returnValue=''}});
 
 /* ---------- auto-update: reload to a new version only when it is safe ---------- */
-const BUILD='20261206l';let updReady=false,updTold=false;
+const BUILD='20261206m';let updReady=false,updTold=false;
 async function checkUpdate(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==BUILD){updReady=true;tryReload()}}catch(e){}}
 function updBusy(){if(cur||saving||pending||shareState||sheet)return true;if(edDirty||AP||CRED||apBusy||suBusy)return true;
  if(['tnew','mnew','tedit','members','signin'].includes(R.v))return true;
