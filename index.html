@@ -438,6 +438,44 @@ body.sb-lock .bgm-btn{display:none}
 .rs.rs-gf{border:2px solid #ffd23f;background:linear-gradient(180deg,#fffaf0,#fff)}
 .rs-gfr{margin:-4px 0 8px;font:900 12px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.16em;color:#7a5b00}
 @media(max-width:400px){.gf-t{font-size:19px}.gf-teams{font-size:13px}.gf-teams b{font-size:24px}}
+/* Grand Finale showdown */
+.gfx{position:relative;overflow:hidden;margin-top:12px;border-radius:22px;padding:20px 14px 16px;text-align:center;color:#fff;background:radial-gradient(90% 60% at 50% 0%,#3a2a00 0%,#120c00 55%,#050302 100%);box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,210,63,.55)}
+.gfx-spot{position:absolute;inset:-40% -20% auto;height:120%;background:conic-gradient(from 200deg at 50% 0%,transparent 0 20deg,rgba(255,210,63,.16) 30deg,transparent 45deg,transparent 135deg,rgba(255,210,63,.16) 150deg,transparent 160deg);animation:gfxSweep 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes gfxSweep{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.gfx>*:not(.gfx-spot):not(.gfx-conf){position:relative}
+.gfx-kicker{font:700 12px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#d9c27a}
+.gfx-title{margin:8px 0 2px;font:900 40px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.06em;background:linear-gradient(90deg,#b8860b,#ffd23f,#fff6c9,#ffd23f,#b8860b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gfShine 3s linear infinite;filter:drop-shadow(0 3px 10px rgba(255,210,63,.35))}
+.gfx-kn{font:700 17px/1.3 'Noto Sans Kannada',sans-serif;color:#ffcf5a}
+.gfx-vs{display:flex;align-items:flex-start;justify-content:center;gap:6px;margin-top:16px}
+.gfx-t{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.gfx-lg{width:84px;height:96px;border-radius:18px;padding:3px;background:linear-gradient(160deg,var(--tc),#ffd23f);box-shadow:0 0 0 3px rgba(0,0,0,.4),0 0 28px var(--tc);animation:gfxGlow 2.4s ease-in-out infinite alternate}
+.gfx-t:last-child .gfx-lg{animation-delay:1.2s}
+@keyframes gfxGlow{to{box-shadow:0 0 0 3px rgba(0,0,0,.4),0 0 46px var(--tc),0 0 12px #ffd23f}}
+.gfx-lg img{width:100%;height:100%;object-fit:cover;border-radius:15px;background:#fff;display:block}
+.gfx-t b{font:800 16px/1.15 Barlow,sans-serif;color:#fff}.gfx-t em{font:700 12px Barlow,sans-serif;font-style:normal;color:#ffd23f;letter-spacing:.06em;text-transform:uppercase}
+.gfx-t.lost{opacity:.55;filter:grayscale(.5)}.gfx-t.champ .gfx-lg{transform:scale(1.08)}
+.gfx-mid{flex:none;padding-top:18px}
+.gfx-sc{display:flex;align-items:center;gap:6px;font:900 48px/1 'Barlow Condensed',sans-serif;color:#ffd23f;text-shadow:0 0 18px rgba(255,210,63,.5)}.gfx-sc small{font-size:30px;color:#a88b2c}
+.gfx-lab{font:800 10px Barlow,sans-serif;letter-spacing:.22em;color:#d9c27a;margin-top:4px}.gfx-pt{font:600 11px Barlow,sans-serif;color:#b9a35c;margin-top:4px}
+.gfx-need{margin:16px auto 0;max-width:420px;font:600 16px/1.35 Barlow,sans-serif;color:#fff3c4}.gfx-need b{color:#ffd23f}
+.gfx-next{display:inline-block;margin-top:8px;font:800 13px/1 Barlow,sans-serif;letter-spacing:.06em;color:#120c00;background:#ffd23f;padding:7px 12px;border-radius:999px}
+.gfx-ms{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:16px 0 0}
+.gfx-m{border-radius:12px;padding:7px 2px;background:rgba(255,255,255,.07);border:1px solid rgba(255,210,63,.2)}
+.gfx-m i{display:block;font:900 17px/1 'Barlow Condensed',sans-serif;font-style:normal;color:#d9c27a}.gfx-m span{display:block;margin-top:3px;font:700 10px/1.1 Barlow,sans-serif;color:#b9a35c;white-space:nowrap}
+.gfx-m.dn{background:var(--w);border-color:transparent}.gfx-m.dn i,.gfx-m.dn span{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.gfx-m.nx{border:2px solid #ffd23f;animation:gfxPulse 1.6s infinite}.gfx-m.nx i{color:#ffd23f}
+.gfx-m.lv{background:#d6261b;border-color:#ff8a80}.gfx-m.lv i,.gfx-m.lv span{color:#fff}
+@keyframes gfxPulse{50%{box-shadow:0 0 0 6px rgba(255,210,63,.18)}}
+.gfx-rule{margin-top:12px;font:600 11px Barlow,sans-serif;letter-spacing:.08em;color:#8f7d45;text-transform:uppercase}
+.gfx-champ{margin-top:14px}.gfx-cup{font-size:54px;line-height:1;animation:gfxBounce 1.6s ease-in-out infinite}
+@keyframes gfxBounce{50%{transform:translateY(-8px) scale(1.06)}}
+.gfx-ct{font:900 30px/1 'Barlow Condensed',sans-serif;letter-spacing:.3em;color:#ffd23f;margin-top:6px}.gfx-cn{font:900 26px/1.15 'Barlow Condensed',Barlow,sans-serif;color:#fff;margin-top:4px}.gfx-ck{font:700 14px 'Noto Sans Kannada',Barlow,sans-serif;color:#ffcf5a;margin-top:4px}
+.gfx-conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}.gfx-conf i{position:absolute;top:-12px;width:7px;height:12px;border-radius:2px;opacity:.9;animation:gfxFall 3.2s linear infinite}
+@keyframes gfxFall{to{transform:translateY(620px) rotate(540deg)}}
+@media(max-width:400px){.gfx-title{font-size:32px}.gfx-lg{width:68px;height:78px}.gfx-sc{font-size:38px}.gfx-t b{font-size:14px}.gfx-ms{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){.gfx *{animation:none!important}}
+.gfx-m b{display:block;margin-top:3px;font:900 12px/1 Barlow,sans-serif;color:#fff;letter-spacing:.04em}
+.gfx-m.dn{box-shadow:inset 0 0 0 2px rgba(255,210,63,.6)}
 
 </style>
 </head>
@@ -963,6 +1001,36 @@ document.addEventListener('click',e=>{const m=e.target.closest('[data-awmore]');
 function gfBanner(live){const m=live.find(isFinale);if(!m)return '';const A=team(m.teamA),B=team(m.teamB),e=encOf(m);
  return `<div class="gf-ban"><div class="gf-t">🏆 THE GRAND FINALE 🏆</div><div class="gf-teams"><span><img alt="" src="${logoOf(A.k)}">${esc(A.n)}</span><b class="num">${e?e.pts[m.teamA]||0:0} – ${e?e.pts[m.teamB]||0:0}</b><span>${esc(B.n)}<img alt="" src="${logoOf(B.k)}"></span></div><div class="gf-s">${esc(EV&&EV.name||'')} · who lifts the cup?</div></div>`}
 
+/* ---------- THE GRAND FINALE showdown (replaces the slideshow once the final starts) ---------- */
+function gfOn(){return matches.some(isFinale)}
+function gfState(){const F=matches.filter(isFinale).sort((a,b)=>a.tie-b.tie);if(!F.length)return null;
+ const X=F[0].teamA,Y=F[0].teamB,N=TIES.length||8,need=Math.floor(N/2)+1;
+ const st={X,Y,N,need,w:{[X]:0,[Y]:0},p:{[X]:0,[Y]:0},by:{},live:null};
+ for(const m of F){const pa=m.teamA===X?m.sA:m.sB,pb=m.teamA===X?m.sB:m.sA;
+  if(m.status==='live'){st.live=m;st.by[m.tie]={m,live:true,sx:pa,sy:pb};continue}
+  if(m.status!=='done')continue;const wx=(m.winner?(m.winner==='A'?m.teamA:m.teamB):(m.sA>m.sB?m.teamA:m.teamB))===X;
+  st.w[wx?X:Y]++;st.p[X]+=pa;st.p[Y]+=pb;st.by[m.tie]={m,win:wx?X:Y,sx:pa,sy:pb}}
+ const played=Object.values(st.by).filter(b=>!b.live).length;st.played=played;
+ st.champ=st.w[X]>=need?X:st.w[Y]>=need?Y:played>=N?(st.w[X]!==st.w[Y]?(st.w[X]>st.w[Y]?X:Y):(st.p[X]!==st.p[Y]?(st.p[X]>st.p[Y]?X:Y):null)):null;
+ st.next=(TIES.length?TIES:[...Array(N)].map((_,i)=>({n:i+1,c:''}))).find(t=>!st.by[t.n])||null;return st}
+function gfHero(){const s=gfState();if(!s)return '';const A=team(s.X),B=team(s.Y),ca=sbLite(A.c),cb=sbLite(B.c);
+ const ties=(TIES.length?TIES:[...Array(s.N)].map((_,i)=>({n:i+1,c:'',k:''})));
+ const chip=t=>{const b=s.by[t.n];const short=(t.k||'').replace('D','');
+  if(!b)return `<div class="gfx-m ${s.next&&s.next.n===t.n&&!s.champ?'nx':''}"><i>${t.n}</i><span>${esc(t.k||'')}</span></div>`;
+  if(b.live)return `<div class="gfx-m lv"><i>${t.n}</i><span>LIVE ${b.sx}–${b.sy}</span></div>`;
+  return `<div class="gfx-m dn" style="--w:${b.win===s.X?ca:cb}"><i>${t.n}</i><b>${esc(team(b.win).k)} ✓</b><span>${b.sx}–${b.sy}</span></div>`};
+ const side=(T,c,k)=>`<div class="gfx-t ${s.champ===k?'champ':s.champ?'lost':''}" style="--tc:${c}"><div class="gfx-lg"><img alt="" src="${logoOf(T.k)}"></div><b>${esc(T.n)}</b><em>${s.w[k]} win${s.w[k]===1?'':'s'}</em></div>`;
+ let line;
+ if(s.champ){const C=team(s.champ);line=`<div class="gfx-champ"><div class="gfx-cup">🏆</div><div class="gfx-ct">CHAMPIONS</div><div class="gfx-cn">${esc(C.n)}</div><div class="gfx-ck">ಅಭಿನಂದನೆಗಳು! Congratulations!</div></div>`}
+ else{const nx=s.need-s.w[s.X],ny=s.need-s.w[s.Y];
+  const lead=s.w[s.X]===s.w[s.Y]?`All square at ${s.w[s.X]}–${s.w[s.Y]}. Every point counts!`:`${esc((s.w[s.X]>s.w[s.Y]?A:B).n)} need <b>${Math.min(nx,ny)} more win${Math.min(nx,ny)===1?'':'s'}</b> to lift the cup`;
+  line=`<div class="gfx-need">${lead}</div>${s.next?`<div class="gfx-next">Next up · Match ${s.next.n}/${s.N}${s.next.c?' · '+esc(s.next.c):''}</div>`:''}`}
+ const conf=s.champ?`<div class="gfx-conf" aria-hidden="true">${[...Array(28)].map((_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i%7)*.45}s;background:${['#ffd23f','#d6261b',ca,cb,'#fff'][i%5]}"></i>`).join('')}</div>`:'';
+ return `<section class="gfx ${s.champ?'won':''}" aria-label="The Grand Finale">${conf}<div class="gfx-spot"></div>
+ <div class="gfx-kicker">${esc(EV&&EV.name||'')}</div><h2 class="gfx-title">THE GRAND FINALE</h2><div class="gfx-kn">ಮಹಾ ಅಂತಿಮ ಕದನ</div>
+ <div class="gfx-vs">${side(A,ca,s.X)}<div class="gfx-mid"><div class="gfx-sc num"><span>${s.w[s.X]*10}</span><small>–</small><span>${s.w[s.Y]*10}</span></div><div class="gfx-lab">CUP SCORE</div><div class="gfx-pt">Rally points ${s.p[s.X]} – ${s.p[s.Y]}</div></div>${side(B,cb,s.Y)}</div>
+ ${line}<div class="gfx-ms">${ties.map(chip).join('')}</div><div class="gfx-rule">First to ${s.need} match wins lifts the cup</div></section>`}
+
 /* ---------- login ---------- */
 function loginView(){if(authMode==='up')return signupView();return `<div class="card stack" style="max-width:460px;margin:24px auto">${authTabs('in')}
  <h2 style="margin:0">Sign in</h2><p class="muted" style="margin:0">Organisers and scorers sign in. Players and fans open the live link — no account needed.</p>
@@ -1185,7 +1253,7 @@ function tourView(){if(!EV)return !loaded?'<p class="muted">Loading tournament�
  return `<div class="stack">${evBanner()}${tabView()}${teamsBlock()}</div>`}
 function evBanner(){const e=EV,anyLive=matches.some(m=>m.status==='live');
  return `<section class="ev-ban ${anyLive?'compact':''}"><div class="ev-head">${e.logo?`<img src="${e.logo}" alt="">`:''}<div><h2>${esc(e.name)}</h2><span>${esc([e.org,e.dates,e.venue].filter(Boolean).join(' · '))}</span></div></div>
- ${!anyLive&&prideOn()?prideBox():''}${e.poster?`<details class="ev-poster" ${anyLive||prideOn()?'':'open'}><summary>Tournament poster</summary><img src="${e.poster}" alt="${esc(e.name)} poster"></details>`:''}</section>`}
+ ${!anyLive?(gfOn()?gfHero():prideOn()?prideBox():''):''}${e.poster?`<details class="ev-poster" ${anyLive||prideOn()||gfOn()?'':'open'}><summary>Tournament poster</summary><img src="${e.poster}" alt="${esc(e.name)} poster"></details>`:''}</section>`}
 function teamsBlock(){if(!TEAMS.length)return '';
  return `<details class="card tm-list"><summary><b style="font:700 22px 'Barlow Condensed',sans-serif">Teams &amp; players</b> <span class="muted">· ${TEAMS.length} teams</span></summary><div class="tm-grid">${TEAMS.map(t=>`<div class="tm-c" style="border-top:4px solid ${t.c}"><div class="teamopt"><img alt="" src="${logoOf(t.k)}" style="width:28px;height:34px;object-fit:cover;border-radius:5px"><b>${esc(t.n)}</b></div><ul>${t.p.map(([n,g])=>`<li>${esc(n)}${g?` <span class="muted">${g}</span>`:''}</li>`).join('')}</ul></div>`).join('')}</div></details>`}
 function tourScorer(){if(!EV)return loaded?'<div class="card">Tournament not found. <a href="#">Home</a></div>':'<p class="muted">Loading tournament…</p>';
@@ -1445,7 +1513,7 @@ app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.i
 addEventListener('beforeunload',e=>{if(edDirty){e.preventDefault();e.returnValue=''}});
 
 /* ---------- auto-update: reload to a new version only when it is safe ---------- */
-const BUILD='20261206o';let updReady=false,updTold=false;
+const BUILD='20261206p';let updReady=false,updTold=false;
 async function checkUpdate(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==BUILD){updReady=true;tryReload()}}catch(e){}}
 function updBusy(){if(cur||saving||pending||shareState||sheet)return true;if(edDirty||AP||CRED||apBusy||suBusy)return true;
  if(['tnew','mnew','tedit','members','signin'].includes(R.v))return true;
