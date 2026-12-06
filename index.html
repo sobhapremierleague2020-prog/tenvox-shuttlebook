@@ -513,25 +513,25 @@ function encounters(){const groups={},out=[];
  return out.sort((x,y)=>y.t-x.t)}
 function completeEncounters(){return encounters().filter(e=>{if(String(e.type)!=='League')return false;const d=e.ties.filter(m=>m.status==='done'&&m.winner);return d.length>=Math.max(1,TIES.length)&&!e.ties.some(m=>m.status==='live')})
  .map(e=>({...e,doneAt:Math.max(...e.ties.map(m=>m.updatedAt||0))})).sort((x,y)=>x.doneAt-y.doneAt)}
-function tableFrom(encs){const st={};for(const t of TEAMS)st[t.k]={P:0,W:0,L:0,TW:0,TL:0,PTS:0,R:0};
- for(const e of encs){const done=e.ties.filter(m=>m.status==='done'&&m.winner);const pts={[e.a]:0,[e.b]:0};
-  for(const m of done){const w=m.winner==='A'?m.teamA:m.teamB,l=w===m.teamA?m.teamB:m.teamA;pts[w]+=10;st[w].TW++;st[l].TL++;st[m.teamA].R+=m.sA;st[m.teamB].R+=m.sB}
-  st[e.a].PTS+=pts[e.a];st[e.b].PTS+=pts[e.b];st[e.a].P++;st[e.b].P++;
-  if(pts[e.a]>pts[e.b]){st[e.a].W++;st[e.b].L++}else if(pts[e.b]>pts[e.a]){st[e.b].W++;st[e.a].L++}}
- const h2h=(x,y)=>{let p=0;for(const e of encs){if(!((e.a===x&&e.b===y)||(e.a===y&&e.b===x)))continue;for(const m of e.ties)if(m.status==='done'&&m.winner){const w=m.winner==='A'?m.teamA:m.teamB;p+=w===x?10:w===y?-10:0}}return p};
+function leagueDone(){return matches.filter(m=>String(m.type)==='League'&&m.status==='done'&&m.winner).sort((x,y)=>(x.updatedAt||0)-(y.updatedAt||0))}
+function tableFrom(done){const st={};for(const t of TEAMS)st[t.k]={P:0,W:0,L:0,TW:0,TL:0,PTS:0,R:0};const ids=new Set(done.map(m=>m.id));
+ for(const m of done){if(!st[m.teamA]||!st[m.teamB])continue;const w=m.winner==='A'?m.teamA:m.teamB,l=w===m.teamA?m.teamB:m.teamA;st[w].PTS+=10;st[w].TW++;st[l].TL++;st[m.teamA].R+=m.sA;st[m.teamB].R+=m.sB}
+ for(const e of encounters()){if(String(e.type)!=='League'||!st[e.a]||!st[e.b])continue;const d=e.ties.filter(m=>ids.has(m.id));if(!d.length)continue;st[e.a].P++;st[e.b].P++;
+  if(d.length>=Math.max(1,TIES.length)){let pa=0,pb=0;for(const m of d){(m.winner==='A'?m.teamA:m.teamB)===e.a?pa++:pb++}if(pa>pb){st[e.a].W++;st[e.b].L++}else if(pb>pa){st[e.b].W++;st[e.a].L++}}}
+ const h2h=(x,y)=>{let p=0;for(const m of done){if(!((m.teamA===x&&m.teamB===y)||(m.teamA===y&&m.teamB===x)))continue;const w=m.winner==='A'?m.teamA:m.teamB;p+=w===x?10:w===y?-10:0}return p};
  const po=(x,y)=>matches.some(m=>m.type==='Play-off'&&m.status==='done'&&m.winner&&((m.teamA===x&&m.teamB===y&&m.winner==='A')||(m.teamB===x&&m.teamA===y&&m.winner==='B')))?1:0;
  const cmp=(x,y)=>st[y.k].PTS-st[x.k].PTS||st[y.k].R-st[x.k].R||(po(y.k,x.k)-po(x.k,y.k))||st[y.k].W-st[x.k].W||-h2h(x.k,y.k);
  const rows=TEAMS.slice().sort(cmp).map(t=>({t,s:st[t.k]}));
  let pos=0;rows.forEach((r,i)=>{if(i===0||cmp(rows[i-1].t,r.t)!==0)pos=i+1;r.pos=pos});return rows}
-function standings(){const encs=completeEncounters();const rows=tableFrom(encs);
- if(encs.length>1){const prev=tableFrom(encs.slice(0,-1));const pp={};prev.forEach(r=>pp[r.t.k]=r.pos);rows.forEach(r=>r.move=(pp[r.t.k]||r.pos)-r.pos)}
- rows.last=encs[encs.length-1];return rows}
+function standings(){const done=leagueDone();const rows=tableFrom(done);
+ if(done.length>1){const prev=tableFrom(done.slice(0,-1));const pp={};prev.forEach(r=>pp[r.t.k]=r.pos);rows.forEach(r=>r.move=(pp[r.t.k]||r.pos)-r.pos)}
+ const lm=done[done.length-1];rows.last=lm?{a:lm.teamA,b:lm.teamB}:null;return rows}
 function pointsTable(){const rows=standings(),last=rows.last;
- const live=encounters().filter(e=>String(e.type)==='League').filter(e=>e.ties.some(m=>m.status==='live')||(!e.ties.every(m=>m.status==='done')||e.ties.filter(m=>m.status==='done').length<TIES.length)&&e.ties.some(m=>m.status==='done'));
+ const live=matches.filter(m=>String(m.type)==='League'&&m.status==='live');
  const mv=r=>!r.move?'<span class="mv eq">–</span>':r.move>0?`<span class="mv up">▲${r.move}</span>`:`<span class="mv dn">▼${-r.move}</span>`;
  return `<div class="card"><div class="enc"><h2 style="margin:0">Points table</h2>${last?`<span class="muted" style="font-size:13px">After: ${esc(team(last.a).n.split(' ')[0])} vs ${esc(team(last.b).n.split(' ')[0])}</span>`:''}</div><div class="scroll" style="margin-top:6px"><table class="ptable"><thead><tr><th>#</th><th></th><th>Team</th><th class="n">P</th><th class="n">W</th><th class="n">L</th><th class="n">Ties</th><th class="n">Rally</th><th class="n">Pts</th></tr></thead><tbody>
  ${rows.map(r=>`<tr><td><b>${r.pos}</b></td><td>${mv(r)}</td><td><span class="teamopt"><img alt="" src="${logoOf(r.t.k)}" style="width:24px;height:28px;object-fit:cover;border-radius:4px">${esc(r.t.n)}</span></td><td class="n">${r.s.P}</td><td class="n">${r.s.W}</td><td class="n">${r.s.L}</td><td class="n">${r.s.TW}-${r.s.TL}</td><td class="n">${r.s.R}</td><td class="n"><b>${r.s.PTS}</b></td></tr>`).join('')}</tbody></table></div>
- <p class="muted" style="margin:8px 0 0">Position = match points (10 per tie won) → total rally points → matches won → head-to-head. Updated when each match is completed${live.length?` · ${live.length} match${live.length>1?'es':''} in progress not yet counted`:''}. ▲▼ = change after the last match.</p></div>`}
+ <p class="muted" style="margin:8px 0 0">Position = points (10 per match won) → total points gained → play-off → ties won → head-to-head. Updates after every completed match${live.length?` · ${live.length} live match${live.length>1?'es':''} not yet counted`:''}. ▲▼ = change after the last match.</p></div>`}
 function resultsBlock(compact){const enc=encounters();
  const fp={};for(const t of TEAMS)fp[t.k]={pts:0,good:0,bad:0};
  for(const m of matches)for(const f of m.fp||[]){const k=f.side==='A'?m.teamA:m.teamB;if(!fp[k])continue;fp[k].pts+=f.pts;f.pts>0?fp[k].good++:fp[k].bad++}
@@ -1062,7 +1062,7 @@ app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.i
 addEventListener('beforeunload',e=>{if(edDirty){e.preventDefault();e.returnValue=''}});
 
 /* ---------- auto-update: reload to a new version only when it is safe ---------- */
-const BUILD='20261206b';let updReady=false,updTold=false;
+const BUILD='20261206c';let updReady=false,updTold=false;
 async function checkUpdate(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==BUILD){updReady=true;tryReload()}}catch(e){}}
 function updBusy(){if(cur||saving||pending||shareState||sheet)return true;if(edDirty||AP||CRED||apBusy||suBusy)return true;
  if(['tnew','mnew','tedit','members','signin'].includes(R.v))return true;
