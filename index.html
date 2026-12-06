@@ -317,6 +317,7 @@ input[type=color].inp{padding:4px;cursor:pointer}
 .ev-ban.compact .ev-head h2{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ev-ban.compact .ev-head span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.ev-ban.compact .ev-head>div{min-width:0}.ev-ban.compact .ev-head img{width:44px;height:44px}
 .lt-n b{display:flex;align-items:center;gap:7px;min-width:0}.lt-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .lt-rk{flex:none;font:800 12px/1 Barlow,sans-serif;background:#24392f;color:#ffd23f;padding:4px 6px;border-radius:7px;letter-spacing:.02em}.lt-rk.top{background:#ffd23f;color:#1b1b1b}
+.lb-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.lb-views{font:700 13px/1 Barlow,sans-serif;color:#2e4a3d;background:#e6f2ec;padding:6px 10px;border-radius:999px;white-space:nowrap}.lb-views b{font-weight:800;color:#0f2a1f}
 
 </style>
 </head>
@@ -330,7 +331,7 @@ input[type=color].inp{padding:4px;cursor:pointer}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, query, where, getDoc, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, query, where, getDoc, getDocs, writeBatch, getCountFromServer, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { firebaseConfig } from "./config.js";
 {
 const APP_NAME='TENVOX ShuttleBook';
@@ -609,6 +610,12 @@ function watchView(){const live=matches.filter(m=>m.status==='live').sort((a,b)=
  ${focus?liveBoard(live,focus)+pinBar()
  :loaded?`<section class="lv-hero"><h2 class="lv-h">No tie in play right now</h2><p class="muted" style="margin:0 0 10px">Scores appear here the moment the umpire starts a match.</p>${latestCard()}</section>`:''}
   ${resultsBlock(false)}</div>`}
+let viewN=0,viewTot=0,viewT=null,viewTid=null,lbTid=null;
+const viewSid=(()=>{let s='';try{s=localStorage.getItem('tvxvid')||'';if(!s){s=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem('tvxvid',s)}}catch(e){s=Math.random().toString(36).slice(2,12)}return s})();
+function viewPaint(){document.querySelectorAll('.lb-views').forEach(e=>{e.hidden=!viewN;const b=e.querySelectorAll('b');b[0].textContent=viewN;b[1].textContent=viewTot})}
+async function viewPing(){if(!fsdb||!viewTid||document.visibilityState!=='visible')return;const tid=viewTid;try{const col=collection(fsdb,'views',tid,'s');await setDoc(doc(fsdb,'views',tid,'s',viewSid),{ts:serverTimestamp()});const [a,b]=await Promise.all([getCountFromServer(query(col,where('ts','>=',Timestamp.fromMillis(Date.now()-170000)))),getCountFromServer(col)]);if(tid!==viewTid)return;viewN=Math.max(1,a.data().count);viewTot=Math.max(viewN,b.data().count);viewPaint()}catch(e){}}
+function viewWatch(tid){if(tid===viewTid)return;viewTid=tid;viewN=0;viewTot=0;clearInterval(viewT);viewT=null;if(tid){setTimeout(viewPing,1500);viewT=setInterval(viewPing,120000)}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&viewTid)viewPing()});
 /* ---------- live board: every live court on one screen ---------- */
 const lastSc={};
 function liveTile(m,sel,rk){const A=team(m.teamA),B=team(m.teamB),t=tieOf(m),f=flagOf(m),tour=isTour(m),e=tour?encOf(m):null;
@@ -619,7 +626,7 @@ function liveTile(m,sel,rk){const A=team(m.teamA),B=team(m.teamB),t=tieOf(m),f=f
  ${row('A',A,m.playersA,m.sA,bumpA)}${row('B',B,m.playersB,m.sB,bumpB)}
  ${tour&&e?`<div class="lt-enc"><span>Tie score</span><b>${esc(A.n.split(' ')[0])} ${e.pts[m.teamA]||0} – ${e.pts[m.teamB]||0} ${esc(B.n.split(' ')[0])}</b></div>`:''}
  </article>`}
-function liveBoard(live,focus){let rk=null;if(isTour(focus)&&leagueDone().length){rk={};standings().forEach(r=>rk[r.t.k]=r.pos)}return `<section class="lb-wrap"><div class="lb-head"><h2 class="lv-h" style="margin:0">Live now</h2><span class="lb-count"><i></i>${live.length} court${live.length>1?'s':''}</span></div>
+function liveBoard(live,focus){lbTid=focus&&(focus.ev||focus.id)||null;let rk=null;if(isTour(focus)&&leagueDone().length){rk={};standings().forEach(r=>rk[r.t.k]=r.pos)}return `<section class="lb-wrap"><div class="lb-head"><h2 class="lv-h" style="margin:0">Live now</h2><span class="lb-right"><span class="lb-views" ${viewN?'':'hidden'} title="Watching now · total views of this page"><span class="lv-now">👁 <b>${viewN}</b> watching</span><span class="lv-tot"> · <b>${viewTot}</b> views</span></span><span class="lb-count"><i></i>${live.length} court${live.length>1?'s':''}</span></span></div>
  <div class="lb">${live.map(m=>liveTile(m,live.length>1&&m===focus,rk)).join('')}</div>
  <details class="lv-courtbox lb-court" ${matchMedia('(min-width:861px)').matches?'open':''}><summary>Court view · ${esc(focus.court||'')} <span class="muted">(tap a match above to switch)</span></summary>${courtView(focus,false)}${focus.serveTeam?`<div class="lv-srv" style="margin-top:6px">${srvLine(focus)}</div>`:''}</details></section>`}
 
@@ -799,7 +806,7 @@ function navRender(){const v=R.v,inT=['tour','tscore','tedit'].includes(v);
   +(isAdmin()&&!inT?a('#members','Members'+(pend?` (${pend})`:''),v==='members'):'')
   +(authUser?'<button id="signout" class="navbtn">Sign out</button>':(AUTH_VIEWS.includes(v)?'':a('#signin','Sign in',false)));
  $('#hsub').textContent=inT&&EV?EV.name:'by TENVOX Sports'}
-function render(){const v=R.v;const fsv=$('#fpSide')?.value,fw=$('#fpWho')?.value;navRender();
+function render(){lbTid=null;const v=R.v;const fsv=$('#fpSide')?.value,fw=$('#fpWho')?.value;navRender();
  const scoringView=v==='tscore'||v==='mscore';
  document.body.classList.toggle('scoring',!!(cur&&scoringView&&authUser));
  keepAwake(route()==='watch'||!!(cur&&scoringView&&cur.status==='live'));
@@ -815,6 +822,7 @@ function render(){const v=R.v;const fsv=$('#fpSide')?.value,fw=$('#fpWho')?.valu
  else html=v==='tscore'?tourScorer():v==='mscore'?(loaded?'<div class="card">Match not found. <a href="#">Home</a></div>':'<p class="muted">Loading match…</p>'):v==='tedit'?editView():v==='tnew'?newTourView():v==='mnew'?newMatchView():v==='practice'?practiceView():v==='preport'?reportView():v==='members'?membersView():'';
  app.innerHTML=html;
  if(cur&&scoringView){const s=$('#fpSide');if(s){if(fsv)s.value=fsv;fillWho();if(fw)$('#fpWho').value=fw}}
+ viewWatch(lbTid);
  if(updReady)setTimeout(tryReload,300)}
 /* ---------- home ---------- */
 const sideName=(m,s)=>s==='A'?(m.sideA||(m.playersA||[]).join(' / ')):(m.sideB||(m.playersB||[]).join(' / '));
@@ -1104,7 +1112,7 @@ app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.i
 addEventListener('beforeunload',e=>{if(edDirty){e.preventDefault();e.returnValue=''}});
 
 /* ---------- auto-update: reload to a new version only when it is safe ---------- */
-const BUILD='20261206e';let updReady=false,updTold=false;
+const BUILD='20261206f';let updReady=false,updTold=false;
 async function checkUpdate(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==BUILD){updReady=true;tryReload()}}catch(e){}}
 function updBusy(){if(cur||saving||pending||shareState||sheet)return true;if(edDirty||AP||CRED||apBusy||suBusy)return true;
  if(['tnew','mnew','tedit','members','signin'].includes(R.v))return true;

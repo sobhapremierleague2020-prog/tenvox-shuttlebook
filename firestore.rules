@@ -54,6 +54,15 @@ service cloud.firestore {
         || (notEvent(resource.data) && assigned(resource.data.ev));
     }
 
+    // Live page view counter: each device writes one tiny doc {ts}; anyone can count
+    match /views/{tid}/s/{sid} {
+      allow read: if true;
+      allow create, update: if sid.size() <= 40
+        && request.resource.data.keys().hasOnly(['ts'])
+        && request.resource.data.ts == request.time;
+      allow delete: if isAdmin();
+    }
+
     match /{document=**} {
       allow read, write: if false;   // nothing else is open
     }
