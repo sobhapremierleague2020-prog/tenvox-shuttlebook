@@ -379,6 +379,16 @@ body.sb-lock{overflow:hidden}
 .sb-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}.sb-foot span{font:700 12px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6f8a7f}
 .sb-share{border:0;border-radius:12px;background:#25d366;color:#06301a;font:800 15px/1 Barlow,sans-serif;padding:12px 16px;cursor:pointer;min-height:44px}
 @media(max-width:480px){.sb-tiles,.sb-firsts{grid-template-columns:repeat(2,1fr)}.sb-kn{font-size:21px}.sb-row strong{font-size:34px}}
+.bgm-gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 80% at 50% 0%,rgba(214,38,27,.92),rgba(120,10,18,.94) 45%,rgba(10,29,21,.97) 100%);animation:sbIn .25s ease}
+.bgm-in{max-width:420px;text-align:center;color:#fff}.bgm-logo{width:72px;height:72px;border-radius:18px;background:#fff;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.bgm-kn{margin-top:16px;font:700 22px/1.3 'Noto Sans Kannada',sans-serif;color:#ffd23f}.bgm-in h2{margin:6px 0 4px;font:800 30px/1.1 'Barlow Condensed',Barlow,sans-serif}.bgm-in p{margin:0 0 22px;font:500 16px Barlow,sans-serif;color:#ffe9b0}
+.bgm-go{display:inline-flex;align-items:center;gap:12px;border:0;border-radius:999px;background:#ffd23f;color:#1b1b1b;font:800 20px/1 Barlow,sans-serif;padding:18px 30px;cursor:pointer;box-shadow:0 0 0 0 rgba(255,210,63,.7);animation:bgmPulse 1.8s infinite}
+.bgm-go i{width:0;height:0;border-left:14px solid #1b1b1b;border-top:9px solid transparent;border-bottom:9px solid transparent}
+@keyframes bgmPulse{70%{box-shadow:0 0 0 18px rgba(255,210,63,0)}100%{box-shadow:0 0 0 0 rgba(255,210,63,0)}}
+.bgm-quiet{display:block;margin:16px auto 0;border:0;background:none;color:#ffe9b0;font:600 15px Barlow,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+.bgm-btn{position:fixed;right:12px;bottom:14px;z-index:900;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:2px solid rgba(255,210,63,.7);border-radius:50%;padding:0;background:rgba(15,42,31,.92);color:#fff;font:700 13px/1 Barlow,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;min-height:40px}.bgm-btn span{font-size:20px}
+body.sb-lock .bgm-btn{display:none}
+.wt-bgm{flex:0 0 44px!important;padding:0!important;font-size:18px!important;background:#fff!important;border:2px solid #ffd23f!important}
 
 </style>
 </head>
@@ -695,7 +705,7 @@ function liveBoard(live,focus){lbTid=focus&&(focus.ev||focus.id)||null;let rk=nu
 let wTab='live';
 function tabView(){if(!isTourEv())return watchView();
  const live=matches.filter(m=>m.status==='live').length,done=matches.filter(m=>m.status==='done').length;
- const tabs=`<nav class="wtabs" role="tablist">${[['live',`${live?'<i class="wt-dot"></i>':''}Live${live?` <em>${live}</em>`:''}`],['results',`Results${done?` <em>${done}</em>`:''}`],['table','Points table']].map(([k,l])=>`<button role="tab" data-wtab="${k}" aria-selected="${wTab===k}" class="${wTab===k?'on':''}">${l}</button>`).join('')}</nav>`;
+ const tabs=`<nav class="wtabs" role="tablist">${[['live',`${live?'<i class="wt-dot"></i>':''}Live${live?` <em>${live}</em>`:''}`],['results',`Results${done?` <em>${done}</em>`:''}`],['table','Points table']].map(([k,l])=>`<button role="tab" data-wtab="${k}" aria-selected="${wTab===k}" class="${wTab===k?'on':''}">${l}</button>`).join('')}${bgmTabBtn()}</nav>`;
  if(wTab==='results')return tabs+resultsList();
  if(wTab==='table')return tabs+`<div class="stack">${resultsBlock(false)}</div>`;
  return tabs+liveOnly()}
@@ -837,6 +847,35 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-sb]');if(o
  if(e.target.closest('[data-sbx]')||e.target.classList?.contains('sb-ov')){sbClose();return}
  const sh=e.target.closest('[data-sbshare]');if(sh){const m=matches.find(x=>x.id===sh.dataset.sbshare);if(m)window.open('https://wa.me/?text='+encodeURIComponent(sbText(m)),'_blank')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('sbRoot'))sbClose()});
+
+/* ---------- background music (only for chosen tournaments' live page) ---------- */
+const BGM_FILES={'sobha-rajyotsava-cup-2026-7ye5':'sobha-bgm.mp3'};
+const BGM_VOL=0.16;
+const bgm={ctx:null,gain:null,src:null,buf:null,loading:null,playing:false,gated:false};
+function bgmFile(){return R.v==='tour'&&R.id&&BGM_FILES[R.id]?BGM_FILES[R.id]:null}
+function bgmPref(){try{return localStorage.getItem('tvxbgm')!=='off'}catch(e){return true}}
+function bgmSetPref(on){try{localStorage.setItem('tvxbgm',on?'on':'off')}catch(e){}}
+async function bgmLoad(f){if(bgm.buf)return bgm.buf;if(!bgm.loading)bgm.loading=fetch(f).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>bgm.ctx.decodeAudioData(a,ok,no))).then(b=>bgm.buf=b);return bgm.loading}
+async function bgmStart(){const f=bgmFile();if(!f||bgm.playing)return;try{
+ if(!bgm.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;bgm.ctx=new AC();const lp=bgm.ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;bgm.gain=bgm.ctx.createGain();bgm.gain.gain.value=0;lp.connect(bgm.gain);bgm.gain.connect(bgm.ctx.destination);bgm.lp=lp}
+ if(bgm.ctx.state==='suspended')await bgm.ctx.resume();
+ bgm.playing=true;bgmPaint();const buf=await bgmLoad(f);if(!bgm.playing)return;
+ const s=bgm.ctx.createBufferSource();s.buffer=buf;s.loop=true;const st=Math.min(.03,buf.duration/4);s.loopStart=st;s.loopEnd=Math.min(buf.duration,st+9.128);s.connect(bgm.lp);s.start(0,st);bgm.src=s;
+ const g=bgm.gain.gain,t=bgm.ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(BGM_VOL,t+3)}catch(e){bgm.playing=false;bgmPaint()}}
+function bgmStop(fast){if(!bgm.playing)return;bgm.playing=false;bgmPaint();if(!bgm.ctx||!bgm.src)return;const s=bgm.src;bgm.src=null;const g=bgm.gain.gain,t=bgm.ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+(fast?.2:1.2));setTimeout(()=>{try{s.stop()}catch(e){}},fast?300:1300)}
+function bgmIcon(){return bgm.playing?'🔊':'🔇'}
+function bgmTabBtn(){return bgmFile()&&bgm.gated?`<button class="wt-bgm" data-bgm="toggle" title="${bgm.playing?'Music on: tap to turn off':'Music off: tap to turn on'}" aria-label="${bgm.playing?'Turn music off':'Turn music on'}">${bgmIcon()}</button>`:''}
+function bgmPaint(){document.querySelectorAll('[data-bgm=toggle]').forEach(b=>{b.textContent=bgmIcon();b.title=bgm.playing?'Music on: tap to turn off':'Music off: tap to turn on';b.setAttribute('aria-label',bgm.playing?'Turn music off':'Turn music on')})}
+function bgmGate(){if(document.getElementById('bgmGate'))return;const d=document.createElement('div');d.id='bgmGate';d.className='bgm-gate';
+ d.innerHTML=`<div class="bgm-in"><img src="tenvox-mark.png" alt="" class="bgm-logo"><div class="bgm-kn">ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವ</div><h2>${esc(EV&&EV.name||'Live')}</h2><p>Live scores, results and SB Insights</p>
+ <button class="bgm-go" data-bgm="go"><i></i>Tap to view live</button><button class="bgm-quiet" data-bgm="quiet">View without music</button></div>`;document.body.appendChild(d)}
+function bgmSync(){const f=bgmFile();
+ if(!f){document.getElementById('bgmGate')?.remove();bgmStop(true);bgmPaint();return}
+ if(!bgm.gated){bgmGate();const h=document.querySelector('#bgmGate h2');if(h&&EV&&EV.name)h.textContent=EV.name}else bgmPaint()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bgm]');if(!b)return;e.preventDefault();const a=b.dataset.bgm;
+ if(a==='go'||a==='quiet'){bgm.gated=true;document.getElementById('bgmGate')?.remove();if(a==='go'){bgmSetPref(true);bgmStart()}else bgmSetPref(false);render()}
+ else if(a==='toggle'){if(bgm.playing){bgmStop();bgmSetPref(false)}else{bgmSetPref(true);bgmStart()}}});
+document.addEventListener('visibilitychange',()=>{if(!bgm.ctx)return;if(document.visibilityState==='hidden'){if(bgm.ctx.state==='running')bgm.ctx.suspend()}else if(bgm.playing)bgm.ctx.resume()});
 
 /* ---------- login ---------- */
 function loginView(){if(authMode==='up')return signupView();return `<div class="card stack" style="max-width:460px;margin:24px auto">${authTabs('in')}
@@ -1030,7 +1069,7 @@ function render(){lbTid=null;const v=R.v;const fsv=$('#fpSide')?.value,fw=$('#fp
  else html=v==='tscore'?tourScorer():v==='mscore'?(loaded?'<div class="card">Match not found. <a href="#">Home</a></div>':'<p class="muted">Loading match…</p>'):v==='tedit'?editView():v==='tnew'?newTourView():v==='mnew'?newMatchView():v==='practice'?practiceView():v==='preport'?reportView():v==='members'?membersView():'';
  app.innerHTML=html;
  if(cur&&scoringView){const s=$('#fpSide');if(s){if(fsv)s.value=fsv;fillWho();if(fw)$('#fpWho').value=fw}}
- viewWatch(lbTid);prideRestore();
+ viewWatch(lbTid);prideRestore();bgmSync();
  if(updReady)setTimeout(tryReload,300)}
 /* ---------- home ---------- */
 const sideName=(m,s)=>s==='A'?(m.sideA||(m.playersA||[]).join(' / ')):(m.sideB||(m.playersB||[]).join(' / '));
@@ -1320,7 +1359,7 @@ app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.i
 addEventListener('beforeunload',e=>{if(edDirty){e.preventDefault();e.returnValue=''}});
 
 /* ---------- auto-update: reload to a new version only when it is safe ---------- */
-const BUILD='20261206j';let updReady=false,updTold=false;
+const BUILD='20261206k';let updReady=false,updTold=false;
 async function checkUpdate(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==BUILD){updReady=true;tryReload()}}catch(e){}}
 function updBusy(){if(cur||saving||pending||shareState||sheet)return true;if(edDirty||AP||CRED||apBusy||suBusy)return true;
  if(['tnew','mnew','tedit','members','signin'].includes(R.v))return true;
