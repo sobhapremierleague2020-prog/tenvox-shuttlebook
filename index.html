@@ -346,6 +346,39 @@ input[type=color].inp{padding:4px;cursor:pointer}
 .pride-tm{display:flex;align-items:center;gap:8px;font:800 11px/1 Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase}.pride-tm img{width:30px;height:36px;object-fit:cover;border-radius:6px;background:#fff}
 .pride-dots{display:flex;justify-content:center;gap:6px;padding:4px 0 12px;flex-wrap:wrap}.pride-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}.pride-dots i.on{background:#fff;width:20px;border-radius:4px}
 @media(min-width:800px){.pride-s{min-height:170px;padding:16px 28px 8px}.pride-s h3{font-size:30px}}
+.rs-sb{margin-top:10px;width:100%;display:flex;align-items:center;gap:10px;border:0;border-radius:12px;padding:10px 12px;background:linear-gradient(90deg,#0f2a1f,#1d4a37);color:#fff;font:700 15px/1.1 Barlow,sans-serif;cursor:pointer;text-align:left;min-height:44px}
+.rs-sb em{font-style:normal;font-weight:500;opacity:.75;font-size:13px}.rs-sb i{margin-left:auto;font-style:normal;font-size:22px;color:#ffd23f}
+.rs-sbl{background:#ffd23f;color:#1b1b1b;font:900 13px/1 'Barlow Condensed',Barlow,sans-serif;padding:5px 7px;border-radius:7px;letter-spacing:.04em}
+body.sb-lock{overflow:hidden}
+.sb-ov{position:fixed;inset:0;z-index:999;background:rgba(5,15,10,.72);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 10px 40px;animation:sbIn .2s ease}
+@keyframes sbIn{from{opacity:0}to{opacity:1}}
+.sb-card{max-width:720px;margin:0 auto;background:radial-gradient(120% 60% at 0% 0%,#1f5a41 0%,#0f2a1f 55%,#0a1d15 100%);color:#e9f3ee;border-radius:22px;padding:16px 16px 18px;box-shadow:0 20px 50px rgba(0,0,0,.45);border:1px solid rgba(255,210,63,.25)}
+.sb-top{display:flex;align-items:center;justify-content:space-between}
+.sb-brand{display:flex;align-items:center;gap:6px;font:800 16px/1 Barlow,sans-serif;letter-spacing:.22em;color:#ffd23f}.sb-brand span{background:#ffd23f;color:#0f2a1f;padding:6px 8px;border-radius:8px;letter-spacing:.02em;font:900 18px/1 'Barlow Condensed',sans-serif}
+.sb-x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer}
+.sb-meta{margin:10px 0 8px;font:600 13px/1.35 Barlow,sans-serif;color:#9ab6aa}
+.sb-score{background:rgba(0,0,0,.25);border-radius:16px;padding:4px 12px}
+.sb-row{display:flex;align-items:center;gap:10px;padding:9px 0;position:relative}.sb-row+.sb-row{border-top:1px solid rgba(255,255,255,.08)}
+.sb-row>i{width:5px;align-self:stretch;border-radius:3px;background:var(--c)}.sb-row img{width:34px;height:40px;object-fit:cover;border-radius:7px;background:#fff}
+.sb-n{flex:1;min-width:0}.sb-n b{display:block;font:700 18px/1.2 Barlow,sans-serif;color:#b9cbc3}.sb-n span{font:500 13px Barlow,sans-serif;color:#86a297}
+.sb-row.win .sb-n b{color:#fff;font-weight:800}.sb-row em{font:800 11px/1 Barlow,sans-serif;font-style:normal;background:#ffd23f;color:#1b1b1b;padding:4px 6px;border-radius:6px}
+.sb-row strong{font:800 40px/1 'Barlow Condensed',sans-serif;color:#6f8a7f;min-width:52px;text-align:right}.sb-row.win strong{color:#fff}
+.sb-tag{margin:14px 0 4px;border-radius:16px;padding:14px 16px;background:linear-gradient(120deg,#b3121f,#d6261b 50%,#f2b705);text-align:center;box-shadow:0 6px 16px rgba(179,18,31,.3)}
+.sb-kn{font:700 24px/1.35 'Noto Sans Kannada',sans-serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.3)}.sb-en{font:600 14px/1.3 Barlow,sans-serif;color:#fff6c9;margin-top:4px}
+.sb-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.sb-tiles div{background:rgba(255,255,255,.07);border-radius:12px;padding:9px 6px;text-align:center}
+.sb-tiles span{display:block;font:600 11px/1.2 Barlow,sans-serif;color:#9ab6aa;text-transform:uppercase;letter-spacing:.04em}.sb-tiles b{display:block;font:800 28px/1.1 'Barlow Condensed',sans-serif;color:#ffd23f}.sb-tiles em{font:500 12px Barlow,sans-serif;font-style:normal;color:#cfe0d8}
+.sb-card h4{margin:18px 0 4px;font:800 14px/1 Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffd23f}
+.sb-help{margin:0 0 6px;font:500 13px/1.4 Barlow,sans-serif;color:#9ab6aa}
+.sb-chart{width:100%;height:auto;display:block;background:rgba(0,0,0,.25);border-radius:14px}.sb-chart text{font:700 15px Barlow,sans-serif;fill:#9ab6aa}
+.sb-strip{display:flex;flex-wrap:wrap;gap:3px;background:rgba(0,0,0,.25);padding:10px;border-radius:12px}.sb-strip i{width:12px;height:18px;border-radius:3px}
+.sb-key{display:flex;gap:14px;margin-top:6px;font:600 12px Barlow,sans-serif;color:#9ab6aa}.sb-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.sb-firsts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.sb-firsts div{background:rgba(255,255,255,.06);border-radius:10px;padding:8px 6px;text-align:center}
+.sb-firsts span{display:block;font:600 11px Barlow,sans-serif;color:#9ab6aa;text-transform:uppercase}.sb-firsts b{display:block;font:800 15px/1.3 Barlow,sans-serif}.sb-firsts em{font:600 12px Barlow,sans-serif;font-style:normal;color:#cfe0d8}
+.sb-ins{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}.sb-ins li{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px}
+.sb-ins li span{font-size:20px;line-height:1.2}.sb-ins p{margin:0;font:500 15px/1.45 Barlow,sans-serif;color:#e1ece7}.sb-ins b{color:#fff}
+.sb-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}.sb-foot span{font:700 12px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6f8a7f}
+.sb-share{border:0;border-radius:12px;background:#25d366;color:#06301a;font:800 15px/1 Barlow,sans-serif;padding:12px 16px;cursor:pointer;min-height:44px}
+@media(max-width:480px){.sb-tiles,.sb-firsts{grid-template-columns:repeat(2,1fr)}.sb-kn{font-size:21px}.sb-row strong{font-size:34px}}
 
 </style>
 </head>
@@ -679,7 +712,8 @@ function resultsList(){const done=matches.filter(m=>m.status==='done').sort((a,b
   const row=(T,P,sc,w)=>`<div class="rs-row ${w?'win':''}"><img alt="" src="${logoOf(T.k)}"><div class="rs-n"><b>${esc(T.n)}</b><span>${P.map(short).map(esc).join(' / ')||'&nbsp;'}</span></div>${w?'<span class="rs-w">WON</span>':''}<span class="rs-sc num">${sc}</span></div>`;
   return `<article class="rs"><div class="rs-top"><span>Match ${m.tie}/${TIES.length||8} · ${esc(t.c)}</span><span>${esc([m.court,hhmm(m.endedAt||m.updatedAt)].filter(Boolean).join(' · '))}</span></div>
   ${row(A,m.playersA||[],m.sA,wA)}${row(B,m.playersB||[],m.sB,!wA)}
-  <div class="rs-enc"><span>Tie score</span><b>${esc(A.n.split(' ')[0])} ${e.pts[m.teamA]||0} – ${e.pts[m.teamB]||0} ${esc(B.n.split(' ')[0])}</b></div></article>`}).join('')}</div>`}
+  <div class="rs-enc"><span>Tie score</span><b>${esc(A.n.split(' ')[0])} ${e.pts[m.teamA]||0} – ${e.pts[m.teamB]||0} ${esc(B.n.split(' ')[0])}</b></div>
+  <button class="rs-sb" data-sb="${m.id}"><span class="rs-sbl">SB</span><span>Insights <em>· match story &amp; scorecard</em></span><i>›</i></button></article>`}).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wtab]');if(!b)return;e.preventDefault();wTab=b.dataset.wtab;render();document.querySelector('.wtabs')?.scrollIntoView({block:'nearest'})});
 
 /* ---------- "Pride of Karnataka" slideshow (shown when nothing is live) ---------- */
@@ -717,6 +751,92 @@ function prideRestore(){const tr=document.getElementById('prideTrack');if(!tr){c
   tr.addEventListener('pointerdown',()=>{tr.dataset.hold=Date.now()})}
  if(!prideT)prideT=setInterval(()=>{const t=document.getElementById('prideTrack');if(!t||document.visibilityState!=='visible')return;if(Date.now()-(+t.dataset.hold||0)<9000)return;prideGo(prideIdx+1,true)},6500)}
 document.addEventListener('click',e=>{const d=e.target.closest('[data-pi]');if(!d)return;const t=document.getElementById('prideTrack');if(t)t.dataset.hold=Date.now();prideGo(+d.dataset.pi,true)});
+
+/* ---------- SB Insights: scorecard + story of a finished match ---------- */
+function sbStats(m){const h=m.hist||[],n=h.length,t=m.target||21,half=Math.ceil(t/2);
+ let a=0,b=0,ok=n>0&&n===m.sA+m.sB;const S=[[0,0]],W=[],srv=[];
+ for(const e of h){if(e.sA!==a||e.sB!==b)ok=false;W.push(e.last);srv.push(e.serveTeam||'');e.last==='A'?a++:b++;S.push([a,b])}
+ if(a!==m.sA||b!==m.sB)ok=false;
+ const dur=m.startedAt&&m.endedAt&&m.endedAt>m.startedAt?m.endedAt-m.startedAt:0;
+ const quick=ok&&dur>0&&dur/n<8000;const win=m.winner||(m.sA>m.sB?'A':'B'),lose=win==='A'?'B':'A';
+ const st={ok:ok&&!quick,quick,dur,n,win,lose,t};if(!st.ok)return st;
+ const L=S.map(([x,y])=>x-y);st.S=S;st.W=W;st.L=L;
+ let sign=0,lc=0,lv=0;for(let i=1;i<=n;i++){const s=Math.sign(L[i]);if(s===0){lv++;continue}if(sign&&s!==sign)lc++;sign=s}st.lc=lc;st.lv=lv;
+ st.max={A:{v:0,i:0},B:{v:0,i:0}};for(let i=1;i<=n;i++){if(L[i]>st.max.A.v)st.max.A={v:L[i],i};if(-L[i]>st.max.B.v)st.max.B={v:-L[i],i}}
+ st.run={A:{v:0},B:{v:0}};let rs=0;for(let i=0;i<n;i++){if(i===0||W[i]!==W[i-1])rs=i;const len=i-rs+1;if(len>st.run[W[i]].v)st.run[W[i]]={v:len,from:rs,to:i+1}}
+ st.deficit=st.max[lose];st.wire=st.max[lose].v===0;
+ const hi=S.findIndex(([x,y])=>Math.max(x,y)>=half);st.half=hi>0?{i:hi,s:S[hi]}:null;
+ st.firsts=[5,half,15,t-1].filter((v,i,arr)=>v<t&&arr.indexOf(v)===i&&v>0).map(v=>{const i=S.findIndex(([x,y])=>x>=v||y>=v);return i>0?{v,i,who:S[i][0]>=v?'A':'B',s:S[i]}:null}).filter(Boolean);
+ st.sv={A:{own:0,rec:0},B:{own:0,rec:0}};for(let i=0;i<n;i++){const k=W[i];if(!srv[i])continue;srv[i]===k?st.sv[k].own++:st.sv[k].rec++}
+ st.gpSaved={A:0,B:0};for(let i=0;i<n;i++){const [x,y]=S[i];if(y===t-1&&W[i]==='A'&&!(m.rule==='golden'&&x===t-1))st.gpSaved.A++;if(x===t-1&&W[i]==='B'&&!(m.rule==='golden'&&y===t-1))st.gpSaved.B++}
+ st.golden=S.some(([x,y])=>x===t-1&&y===t-1);
+ const last=W.slice(-10);st.last10={A:last.filter(x=>x==='A').length,B:last.filter(x=>x==='B').length};
+ st.margin=Math.abs(m.sA-m.sB);return st}
+function sbTag(st){if(!st.ok)return{kn:'ಛಲ, ಬಲ, ಗೆಲುವು!',en:'Grit, strength, victory!'};
+ if(st.golden)return{kn:'ಉಸಿರು ಬಿಗಿಹಿಡಿದ ಕ್ಷಣ!',en:'A breath-holding finish, decided by the golden point'};
+ if(st.deficit.v>=5)return{kn:'ಸೋಲಿನ ಅಂಚಿನಿಂದ ಗೆಲುವಿನ ಶಿಖರಕ್ಕೆ!',en:'From the edge of defeat to the peak of victory'};
+ if(st.margin>=10)return{kn:'ಅಬ್ಬರದ ಆಟ, ಭರ್ಜರಿ ಗೆಲುವು!',en:'Roaring play, a grand victory'};
+ if(st.lc>=4)return{kn:'ಏರಿಳಿತಗಳ ರೋಚಕ ಕದನ!',en:'A thrilling battle of ups and downs'};
+ if(st.margin<=3)return{kn:'ಕೊನೆಯ ಅಂಕದವರೆಗೂ ಕಾದಾಟ!',en:'A fight to the very last point'};
+ if(st.wire)return{kn:'ಆರಂಭದಿಂದ ಅಂತ್ಯದವರೆಗೂ ಪಾರಮ್ಯ!',en:'In command from the first point to the last'};
+ if(Math.max(st.run.A.v,st.run.B.v)>=7)return{kn:'ಸತತ ಅಂಕಗಳ ಸುರಿಮಳೆ!',en:'A shower of points in a row'};
+ return{kn:'ಛಲ, ಬಲ, ಗೆಲುವು!',en:'Grit, strength, victory!'}}
+function sbLite(c){c=edge(c);if(lumOf(c)>=.2)return c;const h=c.replace('#','');if(h.length!==6)return c;const mix=i=>Math.round(parseInt(h.substr(i,2),16)*.5+255*.5).toString(16).padStart(2,'0');return '#'+mix(0)+mix(2)+mix(4)}
+function sbCols(m){const A=team(m.teamA),B=team(m.teamB);let ca=sbLite(A.c),cb=sbLite(B.c);if(ca.toLowerCase()===cb.toLowerCase())cb='#3a8dde';return{ca,cb}}
+function sbChart(m,st,ca,cb){const n=st.n,W=520,H=230,pl=30,pr=8,pt=18,pb=28,iw=W-pl-pr,ih=H-pt-pb,mid=pt+ih/2;
+ const M=Math.max(3,st.max.A.v,st.max.B.v);const X=i=>pl+i/n*iw,Y=v=>mid-v/M*(ih/2);
+ const pts=st.L.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+ const area=`${X(0)},${mid} ${pts} ${X(n)},${mid}`;
+ let grid='';for(let v=-M;v<=M;v++){if(v%Math.max(1,Math.ceil(M/3))!==0)continue;grid+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,${v?0.08:0.35})" ${v?'':'stroke-width="1.5"'}/>${v?`<text x="${pl-6}" y="${Y(v)+4}" text-anchor="end">${Math.abs(v)}</text>`:''}`}
+ let xt='';for(let i=10;i<n;i+=10)xt+=`<line x1="${X(i)}" x2="${X(i)}" y1="${pt}" y2="${pt+ih}" stroke="rgba(255,255,255,.06)"/><text x="${X(i)}" y="${H-8}" text-anchor="middle">${i}</text>`;
+ const hv=st.half?`<line x1="${X(st.half.i)}" x2="${X(st.half.i)}" y1="${pt}" y2="${pt+ih}" stroke="#ffd23f" stroke-dasharray="4 4" opacity=".8"/><text x="${X(st.half.i)+5}" y="${pt+ih-6}" fill="#ffd23f" style="fill:#ffd23f">Interval ${st.half.s[0]}–${st.half.s[1]}</text>`:'';
+ const dot=(k,c)=>{const o=st.max[k];if(!o.v)return'';return `<circle cx="${X(o.i)}" cy="${Y(st.L[o.i])}" r="5" fill="${c}" stroke="#fff" stroke-width="2"/>`};
+ return `<svg class="sb-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Lead during the match"><defs><clipPath id="sbTop"><rect x="0" y="0" width="${W}" height="${mid}"/></clipPath><clipPath id="sbBot"><rect x="0" y="${mid}" width="${W}" height="${H}"/></clipPath></defs>
+ ${grid}${xt}<polygon points="${area}" fill="${ca}" opacity=".6" clip-path="url(#sbTop)"/><polygon points="${area}" fill="${cb}" opacity=".6" clip-path="url(#sbBot)"/>
+ <polyline points="${pts}" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>${hv}${dot('A',ca)}${dot('B',cb)}
+ <text x="${W-pr}" y="${pt+10}" text-anchor="end" style="fill:${ca};font-weight:800">${esc(team(m.teamA).n.split(' ')[0])} ahead ▲</text><text x="${W-pr}" y="${pt+ih-2}" text-anchor="end" style="fill:${cb};font-weight:800">${esc(team(m.teamB).n.split(' ')[0])} ahead ▼</text>
+ <text x="${pl+iw/2}" y="${H-8}" text-anchor="middle" opacity="0">.</text></svg>`}
+function sbView(m){const A=team(m.teamA),B=team(m.teamB),t=tieOf(m),st=sbStats(m),tag=sbTag(st),{ca,cb}=sbCols(m),N={A:A.n,B:B.n},F={A:A.n.split(' ')[0],B:B.n.split(' ')[0]};
+ const sc=s=>`${s[0]}–${s[1]}`,W=st.win,Lo=st.lose;
+ const row=(s,T,P,v,c)=>`<div class="sb-row ${s===W?'win':''}" style="--c:${c}"><i></i><img alt="" src="${logoOf(T.k)}"><div class="sb-n"><b>${esc(T.n)}</b><span>${(P||[]).map(short).map(esc).join(' / ')}</span></div>${s===W?'<em>WON</em>':''}<strong class="num">${v}</strong></div>`;
+ const tiles=[],ins=[];
+ if(st.ok){
+  const lr=st.run.A.v>=st.run.B.v?'A':'B',bl=st.max.A.v>=st.max.B.v?'A':'B';
+  tiles.push(['Longest run',`${st.run[lr].v}`,F[lr]],['Biggest lead',`+${st.max[bl].v}`,F[bl]],['Lead changes',`${st.lc}`,`level ${st.lv}×`]);
+  if(st.dur)tiles.push(['Duration',`${Math.max(1,Math.round(st.dur/60000))}m`,`${st.n} rallies`]);else tiles.push(['Rallies',`${st.n}`,'']);
+  const r=st.run[lr];ins.push(['🔥',`<b>${esc(N[lr])}</b> won <b>${r.v} points in a row</b>, from ${sc(st.S[r.from])} to ${sc(st.S[r.to])}.`]);
+  if(st.deficit.v>=3)ins.push(['💪',`<b>${esc(N[W])}</b> were <b>${st.deficit.v} points down</b> at ${sc(st.S[st.deficit.i])} and still won. What a comeback!`]);
+  else if(st.wire)ins.push(['🛡️',`<b>${esc(N[W])}</b> never trailed. They led or were level from the first point to the last.`]);
+  ins.push(['🔁',st.lc?`The lead changed hands <b>${st.lc} time${st.lc>1?'s':''}</b> and the score was level <b>${st.lv} time${st.lv===1?'':'s'}</b>.`:`The lead never changed hands${st.lv?`; the score was level ${st.lv} time${st.lv===1?'':'s'}`:''}.`]);
+  if(st.half){const [x,y]=st.half.s;ins.push(['⏸️',x===y?`At the interval the score was level at ${x}–${y}.`:`At the interval <b>${esc(N[x>y?'A':'B'])}</b> led ${Math.max(x,y)}–${Math.min(x,y)}${(x>y?'A':'B')!==W?', but the second half belonged to '+esc(N[W]):''}.`])}
+  const k10=st.last10[W];ins.push(['🏁',`In the closing stretch <b>${esc(N[W])}</b> won <b>${k10} of the last ${Math.min(10,st.n)} points</b>.`]);
+  if(st.gpSaved[Lo])ins.push(['🧱',`<b>${esc(N[Lo])}</b> fought hard, saving <b>${st.gpSaved[Lo]} game point${st.gpSaved[Lo]>1?'s':''}</b>.`]);
+  if(st.golden)ins.push(['⭐',`It went to <b>${st.t-1}–${st.t-1}</b> and was decided by a single <b>golden point</b>.`]);
+  const sv=st.sv[W];if(sv.own+sv.rec)ins.push(['🏸',`<b>${esc(N[W])}</b> won ${sv.own} points on their own serve and ${sv.rec} while receiving${sv.rec>sv.own?', taking the attack to the server':''}.`]);
+ }else{tiles.push(['Margin',`${Math.abs(m.sA-m.sB)}`,'points'],['Points',`${m.sA+m.sB}`,'played']);if(st.dur&&!st.quick)tiles.push(['Duration',`${Math.max(1,Math.round(st.dur/60000))}m`,'']);
+  ins.push(['ℹ️',st.quick?'This score was entered after the match, so the point-by-point story is not available.':'The point-by-point record is not available for this match.'])}
+ const strip=st.ok?`<div class="sb-strip">${st.W.map((w,i)=>`<i style="background:${w==='A'?ca:cb}" title="${i+1}: ${sc(st.S[i+1])}"></i>`).join('')}</div><div class="sb-key"><span><i style="background:${ca}"></i>${esc(F.A)} point</span><span><i style="background:${cb}"></i>${esc(F.B)} point</span></div>`:'';
+ const firsts=st.ok?`<div class="sb-firsts">${st.firsts.map(f=>`<div><span>First to ${f.v}</span><b style="color:${f.who==='A'?ca:cb}">${esc(F[f.who])}</b><em>${sc(f.s)}</em></div>`).join('')}</div>`:'';
+ return `<div class="sb-ov" role="dialog" aria-modal="true" aria-label="SB Insights"><div class="sb-card">
+ <div class="sb-top"><div class="sb-brand"><span>SB</span>INSIGHTS</div><button class="sb-x" data-sbx aria-label="Close">✕</button></div>
+ <div class="sb-meta">${esc(EV?EV.name:'')} · Match ${m.tie}/${TIES.length||8} · ${esc(t.c)}${m.court?' · '+esc(m.court):''}${m.endedAt?' · '+hhmm(m.endedAt):''}</div>
+ <div class="sb-score">${row('A',A,m.playersA,m.sA,ca)}${row('B',B,m.playersB,m.sB,cb)}</div>
+ <div class="sb-tag"><div class="sb-kn">${tag.kn}</div><div class="sb-en">${esc(tag.en)}</div></div>
+ <div class="sb-tiles">${tiles.map(([l,v,s])=>`<div><span>${l}</span><b class="num">${v}</b><em>${esc(s||'')}</em></div>`).join('')}</div>
+ ${st.ok?`<h4>How the match unfolded</h4><p class="sb-help">The line rises when ${esc(F.A)} lead and falls when ${esc(F.B)} lead. The further from the middle, the bigger the lead.</p>${sbChart(m,st,ca,cb)}<h4>Every point, in order</h4>${strip}${firsts}`:''}
+ <h4>SB Insights</h4><ul class="sb-ins">${ins.map(([i,s])=>`<li><span>${i}</span><p>${s}</p></li>`).join('')}</ul>
+ <div class="sb-foot"><button class="sb-share" data-sbshare="${m.id}">📤 Share on WhatsApp</button><span>TENVOX ShuttleBook</span></div>
+ </div></div>`}
+function sbText(m){const A=team(m.teamA),B=team(m.teamB),st=sbStats(m),tag=sbTag(st),W=st.win==='A'?A:B;
+ let s=`🏸 *SB Insights* · ${EV?EV.name:''}\nMatch ${m.tie} · ${tieOf(m).c}\n*${A.n} ${m.sA} – ${m.sB} ${B.n}*\n${W.n} won ✅\n\n${tag.kn}\n_${tag.en}_\n`;
+ if(st.ok){const lr=st.run.A.v>=st.run.B.v?'A':'B';s+=`\n🔥 Longest run: ${st.run[lr].v} points (${team(lr==='A'?m.teamA:m.teamB).n})\n🔁 Lead changes: ${st.lc}`;if(st.deficit.v>=3)s+=`\n💪 Came back from ${st.deficit.v} points down`}
+ return s+`\n\nFull scorecard: ${BASE}#t/${EV?EV.id:''}`}
+function sbOpen(id){const m=matches.find(x=>x.id===id);if(!m)return;sbClose();const d=document.createElement('div');d.id='sbRoot';d.innerHTML=sbView(m);document.body.appendChild(d);document.body.classList.add('sb-lock');d.querySelector('.sb-x')?.focus()}
+function sbClose(){document.getElementById('sbRoot')?.remove();document.body.classList.remove('sb-lock')}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-sb]');if(o){e.preventDefault();sbOpen(o.dataset.sb);return}
+ if(e.target.closest('[data-sbx]')||e.target.classList?.contains('sb-ov')){sbClose();return}
+ const sh=e.target.closest('[data-sbshare]');if(sh){const m=matches.find(x=>x.id===sh.dataset.sbshare);if(m)window.open('https://wa.me/?text='+encodeURIComponent(sbText(m)),'_blank')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('sbRoot'))sbClose()});
 
 /* ---------- login ---------- */
 function loginView(){if(authMode==='up')return signupView();return `<div class="card stack" style="max-width:460px;margin:24px auto">${authTabs('in')}
@@ -1200,7 +1320,7 @@ app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.i
 addEventListener('beforeunload',e=>{if(edDirty){e.preventDefault();e.returnValue=''}});
 
 /* ---------- auto-update: reload to a new version only when it is safe ---------- */
-const BUILD='20261206h';let updReady=false,updTold=false;
+const BUILD='20261206i';let updReady=false,updTold=false;
 async function checkUpdate(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==BUILD){updReady=true;tryReload()}}catch(e){}}
 function updBusy(){if(cur||saving||pending||shareState||sheet)return true;if(edDirty||AP||CRED||apBusy||suBusy)return true;
  if(['tnew','mnew','tedit','members','signin'].includes(R.v))return true;
