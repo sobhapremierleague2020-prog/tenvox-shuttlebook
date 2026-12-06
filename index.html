@@ -318,6 +318,22 @@ input[type=color].inp{padding:4px;cursor:pointer}
 .lt-n b{display:flex;align-items:center;gap:7px;min-width:0}.lt-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .lt-rk{flex:none;font:800 12px/1 Barlow,sans-serif;background:#24392f;color:#ffd23f;padding:4px 6px;border-radius:7px;letter-spacing:.02em}.lt-rk.top{background:#ffd23f;color:#1b1b1b}
 .lb-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.lb-views{font:700 13px/1 Barlow,sans-serif;color:#2e4a3d;background:#e6f2ec;padding:6px 10px;border-radius:999px;white-space:nowrap}.lb-views b{font-weight:800;color:#0f2a1f}
+.wtabs{display:flex;gap:6px;background:#e6efe9;padding:4px;border-radius:14px;position:sticky;top:6px;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.wtabs button{flex:1;border:0;background:transparent;font:700 15px/1 Barlow,sans-serif;color:#2e4a3d;padding:8px 6px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;min-height:40px}
+.wtabs button.on{background:#0f2a1f;color:#fff}.wtabs em{font-style:normal;font-size:12px;background:rgba(0,0,0,.12);padding:3px 7px;border-radius:999px}.wtabs button.on em{background:#ffd23f;color:#1b1b1b}
+.wt-dot{width:8px;height:8px;border-radius:50%;background:#e53935;animation:pulse 1.4s infinite}
+.rs-list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.rs{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.rs-top{display:flex;justify-content:space-between;gap:8px;font:600 13px Barlow,sans-serif;color:#5d7268;margin-bottom:6px}
+.rs-row{display:flex;align-items:center;gap:10px;padding:7px 0}.rs-row+.rs-row{border-top:1px dashed var(--line)}
+.rs-row img{width:30px;height:36px;object-fit:cover;border-radius:6px;flex:none}
+.rs-n{flex:1;min-width:0}.rs-n b{display:block;font:600 16px/1.2 Barlow,sans-serif;color:#5d7268;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rs-n span{font:500 13px Barlow,sans-serif;color:#7d8f87}
+.rs-row.win .rs-n b{color:#0f2a1f;font-weight:800}
+.rs-sc{font:800 28px/1 'Barlow Condensed',Barlow,sans-serif;color:#9aa9a2;min-width:40px;text-align:right}.rs-row.win .rs-sc{color:#0f2a1f}
+.rs-w{font:800 11px/1 Barlow,sans-serif;background:#ffd23f;color:#1b1b1b;padding:4px 6px;border-radius:6px;letter-spacing:.05em}
+.rs-enc{display:flex;justify-content:space-between;font:600 13px Barlow,sans-serif;color:#5d7268;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}.rs-enc b{color:#0f2a1f}
+@media(max-width:400px){.rs-list{grid-template-columns:1fr}}
+@keyframes wtp{50%{opacity:.35}}.wt-dot{animation:wtp 1.4s infinite}
 
 </style>
 </head>
@@ -630,6 +646,30 @@ function liveBoard(live,focus){lbTid=focus&&(focus.ev||focus.id)||null;let rk=nu
  <div class="lb">${live.map(m=>liveTile(m,live.length>1&&m===focus,rk)).join('')}</div>
  <details class="lv-courtbox lb-court" ${matchMedia('(min-width:861px)').matches?'open':''}><summary>Court view · ${esc(focus.court||'')} <span class="muted">(tap a match above to switch)</span></summary>${courtView(focus,false)}${focus.serveTeam?`<div class="lv-srv" style="margin-top:6px">${srvLine(focus)}</div>`:''}</details></section>`}
 
+/* ---------- live page tabs: Live · Results · Points table ---------- */
+let wTab='live';
+function tabView(){if(!isTourEv())return watchView();
+ const live=matches.filter(m=>m.status==='live').length,done=matches.filter(m=>m.status==='done').length;
+ const tabs=`<nav class="wtabs" role="tablist">${[['live',`${live?'<i class="wt-dot"></i>':''}Live${live?` <em>${live}</em>`:''}`],['results',`Results${done?` <em>${done}</em>`:''}`],['table','Points table']].map(([k,l])=>`<button role="tab" data-wtab="${k}" aria-selected="${wTab===k}" class="${wTab===k?'on':''}">${l}</button>`).join('')}</nav>`;
+ if(wTab==='results')return tabs+resultsList();
+ if(wTab==='table')return tabs+`<div class="stack">${resultsBlock(false)}</div>`;
+ return tabs+liveOnly()}
+function isTourEv(){return !!EV&&(TEAMS.length>1||(EV.teams||[]).length>1)}
+function liveOnly(){const live=matches.filter(m=>m.status==='live').sort((a,b)=>String(a.court).localeCompare(String(b.court)));
+ const focus=live.find(m=>m.id===watchId)||live[0];
+ return `<div class="stack">${loadNote?`<div class="note err">${esc(loadNote)}</div>`:''}
+ ${!loaded&&!loadNote?'<p class="muted">Connecting to live scores…</p>':''}
+ ${focus?liveBoard(live,focus)+pinBar():loaded?`${pinBar()}<section class="lv-hero"><h2 class="lv-h">No match in play right now</h2><p class="muted" style="margin:0 0 10px">Scores appear here the moment the umpire starts a match.</p>${latestCard()}<p style="margin:10px 0 0"><button class="hbtn" data-wtab="results">See all results</button></p></section>`:''}</div>`}
+function hhmm(t){if(!t)return '';try{return new Date(t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}catch(e){return ''}}
+function resultsList(){const done=matches.filter(m=>m.status==='done').sort((a,b)=>(b.endedAt||b.updatedAt||0)-(a.endedAt||a.updatedAt||0));
+ if(!done.length)return `<div class="card"><p class="muted" style="margin:0">No match finished yet. Results appear here as soon as a match ends.</p></div>`;
+ return `<div class="rs-list">${done.map(m=>{const A=team(m.teamA),B=team(m.teamB),t=tieOf(m),e=encOf(m),wA=m.winner?m.winner==='A':m.sA>m.sB;
+  const row=(T,P,sc,w)=>`<div class="rs-row ${w?'win':''}"><img alt="" src="${logoOf(T.k)}"><div class="rs-n"><b>${esc(T.n)}</b><span>${P.map(short).map(esc).join(' / ')||'&nbsp;'}</span></div>${w?'<span class="rs-w">WON</span>':''}<span class="rs-sc num">${sc}</span></div>`;
+  return `<article class="rs"><div class="rs-top"><span>Match ${m.tie}/${TIES.length||8} · ${esc(t.c)}</span><span>${esc([m.court,hhmm(m.endedAt||m.updatedAt)].filter(Boolean).join(' · '))}</span></div>
+  ${row(A,m.playersA||[],m.sA,wA)}${row(B,m.playersB||[],m.sB,!wA)}
+  <div class="rs-enc"><span>Tie score</span><b>${esc(A.n.split(' ')[0])} ${e.pts[m.teamA]||0} – ${e.pts[m.teamB]||0} ${esc(B.n.split(' ')[0])}</b></div></article>`}).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wtab]');if(!b)return;e.preventDefault();wTab=b.dataset.wtab;render();document.querySelector('.wtabs')?.scrollIntoView({block:'nearest'})});
+
 /* ---------- login ---------- */
 function loginView(){if(authMode==='up')return signupView();return `<div class="card stack" style="max-width:460px;margin:24px auto">${authTabs('in')}
  <h2 style="margin:0">Sign in</h2><p class="muted" style="margin:0">Organisers and scorers sign in. Players and fans open the live link — no account needed.</p>
@@ -849,7 +889,7 @@ function guideBlock(open){const S={
 function guideView(){return `<div class="stack">${guideBlock(true)}</div>`}
 /* ---------- tournament: live view & scorer ---------- */
 function tourView(){if(!EV)return !loaded?'<p class="muted">Loading tournament…</p>':R.id===LEGACY_ID?'<div class="card"><h2 style="margin:0">Rajyotsava Cup is moving to ShuttleBook</h2><p class="muted">The scores will be back in a few minutes. Please refresh this page shortly.</p></div>':`<div class="card"><h2 style="margin:0">Tournament not found</h2><p class="muted">The link may be wrong. <a href="#">Go to home</a></p></div>`;
- return `<div class="stack">${evBanner()}${watchView()}${teamsBlock()}</div>`}
+ return `<div class="stack">${evBanner()}${tabView()}${teamsBlock()}</div>`}
 function evBanner(){const e=EV,anyLive=matches.some(m=>m.status==='live');
  return `<section class="ev-ban ${anyLive?'compact':''}"><div class="ev-head">${e.logo?`<img src="${e.logo}" alt="">`:''}<div><h2>${esc(e.name)}</h2><span>${esc([e.org,e.dates,e.venue].filter(Boolean).join(' · '))}</span></div></div>
  ${e.poster?`<details class="ev-poster" ${anyLive?'':'open'}><summary>Tournament poster</summary><img src="${e.poster}" alt="${esc(e.name)} poster"></details>`:''}</section>`}
@@ -1112,7 +1152,7 @@ app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.i
 addEventListener('beforeunload',e=>{if(edDirty){e.preventDefault();e.returnValue=''}});
 
 /* ---------- auto-update: reload to a new version only when it is safe ---------- */
-const BUILD='20261206f';let updReady=false,updTold=false;
+const BUILD='20261206g';let updReady=false,updTold=false;
 async function checkUpdate(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==BUILD){updReady=true;tryReload()}}catch(e){}}
 function updBusy(){if(cur||saving||pending||shareState||sheet)return true;if(edDirty||AP||CRED||apBusy||suBusy)return true;
  if(['tnew','mnew','tedit','members','signin'].includes(R.v))return true;
