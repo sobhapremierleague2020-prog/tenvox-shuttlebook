@@ -772,7 +772,8 @@ function render(){const v=R.v;const fsv=$('#fpSide')?.value,fw=$('#fpWho')?.valu
  else if(cur&&scoringView)html=mob?mobileLiveView():liveView();
  else html=v==='tscore'?tourScorer():v==='mscore'?(loaded?'<div class="card">Match not found. <a href="#">Home</a></div>':'<p class="muted">Loading match…</p>'):v==='tedit'?editView():v==='tnew'?newTourView():v==='mnew'?newMatchView():v==='practice'?practiceView():v==='preport'?reportView():v==='members'?membersView():'';
  app.innerHTML=html;
- if(cur&&scoringView){const s=$('#fpSide');if(s){if(fsv)s.value=fsv;fillWho();if(fw)$('#fpWho').value=fw}}}
+ if(cur&&scoringView){const s=$('#fpSide');if(s){if(fsv)s.value=fsv;fillWho();if(fw)$('#fpWho').value=fw}}
+ if(updReady)setTimeout(tryReload,300)}
 /* ---------- home ---------- */
 const sideName=(m,s)=>s==='A'?(m.sideA||(m.playersA||[]).join(' / ')):(m.sideB||(m.playersB||[]).join(' / '));
 function homeView(){const admin=canOrganise();const pend=isAdmin()?REQUESTS.filter(m=>m.status==='pending').length:0;
@@ -1059,6 +1060,16 @@ app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.i
  if(id.startsWith('np_')){e.preventDefault();document.querySelector(`[data-x="addpl:${id.slice(3)}"]`)?.click()}
  else if(id==='newPn'||id==='newPw'){e.preventDefault();document.querySelector('[data-x="addpp"]')?.click()}});
 addEventListener('beforeunload',e=>{if(edDirty){e.preventDefault();e.returnValue=''}});
+
+/* ---------- auto-update: reload to a new version only when it is safe ---------- */
+const BUILD='20261206b';let updReady=false,updTold=false;
+async function checkUpdate(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==BUILD){updReady=true;tryReload()}}catch(e){}}
+function updBusy(){if(cur||saving||pending||shareState||sheet)return true;if(edDirty||AP||CRED||apBusy||suBusy)return true;
+ if(['tnew','mnew','tedit','members','signin'].includes(R.v))return true;
+ const a=document.activeElement;return !!(a&&app.contains(a)&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT'))}
+function tryReload(){if(!updReady)return;if(updBusy()){if(cur&&!updTold){updTold=true;toast('ShuttleBook update ready: it will load after this match')}return}location.reload()}
+setTimeout(checkUpdate,15000);setInterval(checkUpdate,4*60*1000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 
 /* ---------- access requests, auto-generated logins & assignments ---------- */
 let ME=null,MEMBERS=[],REQUESTS=[],memUnsubs=[],authMode='in',suBusy=false,suErr='',suSent=false,SU={want:'scorer'};
