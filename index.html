@@ -304,7 +304,7 @@ input[type=color].inp{padding:4px;cursor:pointer}
 .lt-bar{width:5px;height:36px;border-radius:3px;background:var(--cb)}
 .lt-row img{width:30px;height:36px;object-fit:cover;border-radius:6px}
 .lt-n{min-width:0}.lt-n b{display:block;font:700 19px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lt-n span{display:block;font:500 13px/1.3 Barlow,sans-serif;color:#9ab6aa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lt-n>span{display:block;font:500 13px/1.3 Barlow,sans-serif;color:#9ab6aa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lt-sc{display:flex;align-items:center;gap:8px;font:800 42px/1 "Barlow Condensed",sans-serif;color:#8fa79d;min-width:62px;justify-content:flex-end}
 .lt-row.lead .lt-sc{color:#fff}
 .lt-srv{width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(242,182,50,.25)}
@@ -315,6 +315,8 @@ input[type=color].inp{padding:4px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.lt-sc .bump,.lb-count i{animation:none}}
 .lt-what{flex:1 1 auto;min-width:0}.lt-flag,.lt-to{flex:none}
 .ev-ban.compact .ev-head h2{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ev-ban.compact .ev-head span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.ev-ban.compact .ev-head>div{min-width:0}.ev-ban.compact .ev-head img{width:44px;height:44px}
+.lt-n b{display:flex;align-items:center;gap:7px;min-width:0}.lt-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lt-rk{flex:none;font:800 12px/1 Barlow,sans-serif;background:#24392f;color:#ffd23f;padding:4px 6px;border-radius:7px;letter-spacing:.02em}.lt-rk.top{background:#ffd23f;color:#1b1b1b}
 
 </style>
 </head>
@@ -609,16 +611,16 @@ function watchView(){const live=matches.filter(m=>m.status==='live').sort((a,b)=
   ${resultsBlock(false)}</div>`}
 /* ---------- live board: every live court on one screen ---------- */
 const lastSc={};
-function liveTile(m,sel){const A=team(m.teamA),B=team(m.teamB),t=tieOf(m),f=flagOf(m),tour=isTour(m),e=tour?encOf(m):null;
+function liveTile(m,sel,rk){const A=team(m.teamA),B=team(m.teamB),t=tieOf(m),f=flagOf(m),tour=isTour(m),e=tour?encOf(m):null;
  const key=m.id,prev=lastSc[key]||{};const bumpA=prev.a!=null&&prev.a!==m.sA,bumpB=prev.b!=null&&prev.b!==m.sB;lastSc[key]={a:m.sA,b:m.sB};
- const row=(s,T,P,sc,bump)=>`<div class="lt-row ${(s==='A'?m.sA>m.sB:m.sB>m.sA)?'lead':''}" style="--cb:${edge(T.c)}"><i class="lt-bar"></i>${tour?`<img alt="" src="${logoOf(T.k)}">`:''}<div class="lt-n"><b>${esc(T.n)}</b><span>${P.map(short).map(esc).join(' / ')||'&nbsp;'}</span></div><div class="lt-sc num">${m.serveTeam===s?'<i class="lt-srv" title="Serving"></i>':''}<span class="${bump?'bump':''}">${sc}</span></div></div>`;
+ const row=(s,T,P,sc,bump)=>`<div class="lt-row ${(s==='A'?m.sA>m.sB:m.sB>m.sA)?'lead':''}" style="--cb:${edge(T.c)}"><i class="lt-bar"></i>${tour?`<img alt="" src="${logoOf(T.k)}">`:''}<div class="lt-n"><b>${rk&&rk[T.k]?`<span class="lt-rk ${rk[T.k]===1?'top':''}" title="Position in the points table">#${rk[T.k]}</span>`:''}<span class="lt-nm">${esc(T.n)}</span></b><span>${P.map(short).map(esc).join(' / ')||'&nbsp;'}</span></div><div class="lt-sc num">${m.serveTeam===s?'<i class="lt-srv" title="Serving"></i>':''}<span class="${bump?'bump':''}">${sc}</span></div></div>`;
  return `<article class="lt ${sel?'sel':''}" data-watch="${m.id}" role="button" tabindex="0" aria-label="${esc(A.n)} ${m.sA}, ${esc(B.n)} ${m.sB}">
  <div class="lt-top"><span class="lt-court">${esc(m.court||'LIVE')}</span><span class="lt-what">${tour?`Match ${m.tie}/${TIES.length||8} · `:''}${esc(t.c)}</span>${f?`<span class="lt-flag">${esc(String(f).split(' · ')[0])}</span>`:`<span class="lt-to">to ${m.target}</span>`}</div>
  ${row('A',A,m.playersA,m.sA,bumpA)}${row('B',B,m.playersB,m.sB,bumpB)}
  ${tour&&e?`<div class="lt-enc"><span>Tie score</span><b>${esc(A.n.split(' ')[0])} ${e.pts[m.teamA]||0} – ${e.pts[m.teamB]||0} ${esc(B.n.split(' ')[0])}</b></div>`:''}
  </article>`}
-function liveBoard(live,focus){return `<section class="lb-wrap"><div class="lb-head"><h2 class="lv-h" style="margin:0">Live now</h2><span class="lb-count"><i></i>${live.length} court${live.length>1?'s':''}</span></div>
- <div class="lb">${live.map(m=>liveTile(m,live.length>1&&m===focus)).join('')}</div>
+function liveBoard(live,focus){let rk=null;if(isTour(focus)&&leagueDone().length){rk={};standings().forEach(r=>rk[r.t.k]=r.pos)}return `<section class="lb-wrap"><div class="lb-head"><h2 class="lv-h" style="margin:0">Live now</h2><span class="lb-count"><i></i>${live.length} court${live.length>1?'s':''}</span></div>
+ <div class="lb">${live.map(m=>liveTile(m,live.length>1&&m===focus,rk)).join('')}</div>
  <details class="lv-courtbox lb-court" ${matchMedia('(min-width:861px)').matches?'open':''}><summary>Court view · ${esc(focus.court||'')} <span class="muted">(tap a match above to switch)</span></summary>${courtView(focus,false)}${focus.serveTeam?`<div class="lv-srv" style="margin-top:6px">${srvLine(focus)}</div>`:''}</details></section>`}
 
 /* ---------- login ---------- */
@@ -1102,7 +1104,7 @@ app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.i
 addEventListener('beforeunload',e=>{if(edDirty){e.preventDefault();e.returnValue=''}});
 
 /* ---------- auto-update: reload to a new version only when it is safe ---------- */
-const BUILD='20261206d';let updReady=false,updTold=false;
+const BUILD='20261206e';let updReady=false,updTold=false;
 async function checkUpdate(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==BUILD){updReady=true;tryReload()}}catch(e){}}
 function updBusy(){if(cur||saving||pending||shareState||sheet)return true;if(edDirty||AP||CRED||apBusy||suBusy)return true;
  if(['tnew','mnew','tedit','members','signin'].includes(R.v))return true;
