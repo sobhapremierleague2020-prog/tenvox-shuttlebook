@@ -409,6 +409,21 @@ body.sb-lock .bgm-btn{display:none}
 .aw-more{margin-top:6px;width:100%;border:1px solid var(--line);background:#f7faf8;border-radius:10px;padding:9px;font:700 14px Barlow,sans-serif;color:#0f2a1f;cursor:pointer;min-height:40px}
 .aw-crit{margin:8px 0 0;font:500 12px Barlow,sans-serif;color:#7d8f87}
 @media(max-width:400px){.aw-grid{grid-template-columns:1fr}}
+/* tab bar: size tabs by their content so counts never spill */
+.wtabs{gap:3px;padding:4px}
+.wtabs button{flex:1 1 auto;min-width:0;white-space:nowrap;padding:8px 7px;gap:5px}
+.wtabs em{font-size:11px;padding:2px 6px;line-height:1.2}
+.wtabs .wt-bgm{flex:0 0 40px!important;width:40px}
+@media(max-width:400px){.wtabs button{font-size:13px;padding:8px 5px;gap:4px}.wtabs em{font-size:10.5px;padding:2px 5px}.wt-dot{width:7px;height:7px}}
+@media(max-width:340px){.wtabs em{display:none}}
+@media(max-width:340px){.wtabs button{font-size:12px;padding:8px 3px}.wt-dot{display:none}}
+/* phone layout fixes */
+.lb-title{white-space:nowrap}.lb-head{flex-wrap:wrap;row-gap:6px}
+.rs-live>span:first-child{flex:1;min-width:0}.rs-live button{flex:none}
+.tn b{font-weight:600}
+@media(max-width:520px){.ptable{font-size:13px}.ptable th,.ptable td{padding:7px 3px}.ptable .tn-r{display:none}.ptable .teamopt{gap:5px}.ptable .teamopt img{width:20px!important;height:24px!important}}
+@media(max-width:520px){.ptable .teamopt img{display:none}.ptable th:last-child,.ptable td:last-child{padding-right:6px}}
+@media(max-width:350px){.ptable{font-size:12px}.ptable th,.ptable td{padding:6px 2px}}
 
 </style>
 </head>
@@ -541,7 +556,7 @@ function setupView(){
  return `<div class="stack">
  ${canWrite===false?`<div class="note">Signed in as ${esc(authUser&&authUser.email)}, but this email is not on the scorer list. Ask the organiser to add it.</div>`:''}
  ${loadNote?`<div class="note err">${esc(loadNote)}</div>`:''}
- ${live.length?`<div class="card"><h2 style="margin:0 0 8px">Live now — resume scoring</h2>${live.map(m=>`<div class="enc" style="padding:8px 0;border-top:1px solid var(--line)"><span><span class="pill onair">LIVE</span> ${esc(m.court)} · Tie ${m.tie} · ${esc(team(m.teamA).n)} <b class="num">${m.sA}–${m.sB}</b> ${esc(team(m.teamB).n)}</span>${lockedByOther(m)?`<span class="muted" style="font-size:13px">🔒 ${esc(m.scorer.name||"Scorer")} · ${ago(m.scorer.at)}</span>`:""}<button data-resume="${m.id}">${lockedByOther(m)?"Open":"Resume"}</button></div>`).join('')}</div>`:''}
+ ${live.length?`<div class="card"><h2 style="margin:0 0 8px">Live now — resume scoring</h2>${live.map(m=>`<div class="enc rs-live" style="padding:8px 0;border-top:1px solid var(--line)"><span><span class="pill onair">LIVE</span> ${esc(m.court)} · Tie ${m.tie} · ${esc(team(m.teamA).n)} <b class="num">${m.sA}–${m.sB}</b> ${esc(team(m.teamB).n)}</span>${lockedByOther(m)?`<span class="muted" style="font-size:13px">🔒 ${esc(m.scorer.name||"Scorer")} · ${ago(m.scorer.at)}</span>`:""}<button data-resume="${m.id}">${lockedByOther(m)?"Open":"Resume"}</button></div>`).join('')}</div>`:''}
  <div class="card stack">
   <div><label for="scName">Your name (shown to other scorers)</label><input id="scName" value="${esc(myName)}" placeholder="e.g. Rahul" autocomplete="name" style="width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 12px;font-size:16px"></div>
   <h2 style="margin:0">New tie</h2>
@@ -652,7 +667,7 @@ function pointsTable(){const rows=standings(),last=rows.last;
  const live=matches.filter(m=>String(m.type)==='League'&&m.status==='live');
  const mv=r=>!r.move?'<span class="mv eq">–</span>':r.move>0?`<span class="mv up">▲${r.move}</span>`:`<span class="mv dn">▼${-r.move}</span>`;
  return `<div class="card"><div class="enc"><h2 style="margin:0">Points table</h2>${last?`<span class="muted" style="font-size:13px">After: ${esc(team(last.a).n.split(' ')[0])} vs ${esc(team(last.b).n.split(' ')[0])}</span>`:''}</div><div class="scroll" style="margin-top:6px"><table class="ptable"><thead><tr><th>#</th><th></th><th>Team</th><th class="n">P</th><th class="n">W</th><th class="n">L</th><th class="n">Ties</th><th class="n">Rally</th><th class="n">Pts</th></tr></thead><tbody>
- ${rows.map(r=>`<tr><td><b>${r.pos}</b></td><td>${mv(r)}</td><td><span class="teamopt"><img alt="" src="${logoOf(r.t.k)}" style="width:24px;height:28px;object-fit:cover;border-radius:4px">${esc(r.t.n)}</span></td><td class="n">${r.s.P}</td><td class="n">${r.s.W}</td><td class="n">${r.s.L}</td><td class="n">${r.s.TW}-${r.s.TL}</td><td class="n">${r.s.R}</td><td class="n"><b>${r.s.PTS}</b></td></tr>`).join('')}</tbody></table></div>
+ ${rows.map(r=>`<tr><td><b>${r.pos}</b></td><td>${mv(r)}</td><td><span class="teamopt"><img alt="" src="${logoOf(r.t.k)}" style="width:24px;height:28px;object-fit:cover;border-radius:4px"><span class="tn"><b>${esc(r.t.n.split(' ')[0])}</b><span class="tn-r"> ${esc(r.t.n.split(' ').slice(1).join(' '))}</span></span></span></td><td class="n">${r.s.P}</td><td class="n">${r.s.W}</td><td class="n">${r.s.L}</td><td class="n">${r.s.TW}-${r.s.TL}</td><td class="n">${r.s.R}</td><td class="n"><b>${r.s.PTS}</b></td></tr>`).join('')}</tbody></table></div>
  <p class="muted" style="margin:8px 0 0">Position = points (10 per match won) → total points gained → play-off → ties won → head-to-head. Updates after every completed match${live.length?` · ${live.length} live match${live.length>1?'es':''} not yet counted`:''}. ▲▼ = change after the last match.</p></div>`}
 function resultsBlock(compact){const enc=encounters();
  const fp={};for(const t of TEAMS)fp[t.k]={pts:0,good:0,bad:0};
@@ -717,7 +732,7 @@ function liveTile(m,sel,rk){const A=team(m.teamA),B=team(m.teamB),t=tieOf(m),f=f
  ${row('A',A,m.playersA,m.sA,bumpA)}${row('B',B,m.playersB,m.sB,bumpB)}
  ${tour&&e?`<div class="lt-enc"><span>Tie score</span><b>${esc(A.n.split(' ')[0])} ${e.pts[m.teamA]||0} – ${e.pts[m.teamB]||0} ${esc(B.n.split(' ')[0])}</b></div>`:''}
  </article>`}
-function liveBoard(live,focus){lbTid=focus&&(focus.ev||focus.id)||null;let rk=null;if(isTour(focus)&&leagueDone().length){rk={};standings().forEach(r=>rk[r.t.k]=r.pos)}return `<section class="lb-wrap"><div class="lb-head"><h2 class="lv-h" style="margin:0">Live now</h2><span class="lb-right"><span class="lb-views" ${viewN?'':'hidden'} title="Watching now · total views of this page"><span class="lv-now">👁 <b>${viewN}</b> watching</span><span class="lv-tot"> · <b>${viewTot}</b> views</span></span><span class="lb-count"><i></i>${live.length} court${live.length>1?'s':''}</span></span></div>
+function liveBoard(live,focus){lbTid=focus&&(focus.ev||focus.id)||null;let rk=null;if(isTour(focus)&&leagueDone().length){rk={};standings().forEach(r=>rk[r.t.k]=r.pos)}return `<section class="lb-wrap"><div class="lb-head"><h2 class="lv-h lb-title" style="margin:0">Live now</h2><span class="lb-right"><span class="lb-views" ${viewN?'':'hidden'} title="Watching now · total views of this page"><span class="lv-now">👁 <b>${viewN}</b> watching</span><span class="lv-tot"> · <b>${viewTot}</b> views</span></span><span class="lb-count"><i></i>${live.length} court${live.length>1?'s':''}</span></span></div>
  <div class="lb">${live.map(m=>liveTile(m,live.length>1&&m===focus,rk)).join('')}</div>
  <details class="lv-courtbox lb-court" ${matchMedia('(min-width:861px)').matches?'open':''}><summary>Court view · ${esc(focus.court||'')} <span class="muted">(tap a match above to switch)</span></summary>${courtView(focus,false)}${focus.serveTeam?`<div class="lv-srv" style="margin-top:6px">${srvLine(focus)}</div>`:''}</details></section>`}
 
@@ -1411,7 +1426,7 @@ app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.i
 addEventListener('beforeunload',e=>{if(edDirty){e.preventDefault();e.returnValue=''}});
 
 /* ---------- auto-update: reload to a new version only when it is safe ---------- */
-const BUILD='20261206m';let updReady=false,updTold=false;
+const BUILD='20261206n';let updReady=false,updTold=false;
 async function checkUpdate(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==BUILD){updReady=true;tryReload()}}catch(e){}}
 function updBusy(){if(cur||saving||pending||shareState||sheet)return true;if(edDirty||AP||CRED||apBusy||suBusy)return true;
  if(['tnew','mnew','tedit','members','signin'].includes(R.v))return true;
