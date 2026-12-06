@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ShuttleBook">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: arena scoreboard — loud, quick to read courtside, nothing decorative.
    IDEA: the umpire's chair console beside a real badminton court.
@@ -334,6 +334,18 @@ input[type=color].inp{padding:4px;cursor:pointer}
 .rs-enc{display:flex;justify-content:space-between;font:600 13px Barlow,sans-serif;color:#5d7268;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}.rs-enc b{color:#0f2a1f}
 @media(max-width:400px){.rs-list{grid-template-columns:1fr}}
 @keyframes wtp{50%{opacity:.35}}.wt-dot{animation:wtp 1.4s infinite}
+.pride{margin-top:12px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#b3121f 0%,#d6261b 45%,#f2b705 100%);color:#fff;box-shadow:0 6px 18px rgba(179,18,31,.25)}
+.pride-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 0;font:800 14px/1 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase}.pride-sub{font-weight:600;opacity:.85;text-transform:none;letter-spacing:0}
+.pride-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pride-track::-webkit-scrollbar{display:none}
+.pride-s{flex:0 0 100%;min-width:0;overflow:hidden;scroll-snap-align:start;padding:14px 18px 8px;min-height:190px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+.pride-s h3{overflow-wrap:anywhere;margin:4px 0 6px;font:800 26px/1.1 'Barlow Condensed',Barlow,sans-serif;text-shadow:0 2px 6px rgba(0,0,0,.25)}
+.pride-s p{margin:0;font:500 16px/1.45 Barlow,sans-serif;max-width:640px;text-shadow:0 1px 3px rgba(0,0,0,.25)}
+.pride-kn{font:700 20px/1.3 'Noto Sans Kannada','Tunga',sans-serif;color:#fff6c9}
+.pride-tag{align-self:flex-start;font:800 11px/1 Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.25);padding:5px 8px;border-radius:6px}
+.pride-s.tm{background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.12));box-shadow:inset 6px 0 0 var(--tc,#fff)}
+.pride-tm{display:flex;align-items:center;gap:8px;font:800 11px/1 Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase}.pride-tm img{width:30px;height:36px;object-fit:cover;border-radius:6px;background:#fff}
+.pride-dots{display:flex;justify-content:center;gap:6px;padding:4px 0 12px;flex-wrap:wrap}.pride-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}.pride-dots i.on{background:#fff;width:20px;border-radius:4px}
+@media(min-width:800px){.pride-s{min-height:170px;padding:16px 28px 8px}.pride-s h3{font-size:30px}}
 
 </style>
 </head>
@@ -670,6 +682,42 @@ function resultsList(){const done=matches.filter(m=>m.status==='done').sort((a,b
   <div class="rs-enc"><span>Tie score</span><b>${esc(A.n.split(' ')[0])} ${e.pts[m.teamA]||0} – ${e.pts[m.teamB]||0} ${esc(B.n.split(' ')[0])}</b></div></article>`}).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wtab]');if(!b)return;e.preventDefault();wTab=b.dataset.wtab;render();document.querySelector('.wtabs')?.scrollIntoView({block:'nearest'})});
 
+/* ---------- "Pride of Karnataka" slideshow (shown when nothing is live) ---------- */
+const PRIDE=[
+ {k:'q',kn:'ಕನ್ನಡ ರಾಜ್ಯೋತ್ಸವದ ಶುಭಾಶಯಗಳು',t:'Happy Kannada Rajyotsava',b:'A celebration of the land, the language and the people who carry its legacy forward, on court and beyond.'},
+ {k:'q',kn:'ಸಿರಿಗನ್ನಡಂ ಗೆಲ್ಗೆ',t:'Sirigannadam Gelge',b:'"May glorious Kannada prevail" — a cherished rallying cry of Kannada pride for generations.'},
+ {k:'q',t:'Stone, song and spirit',b:'From Halmidi’s ancient stone to the shuttle in flight today, the spirit of Kannada never stops rising.'},
+ {k:'f',t:'1 November 1956',b:'Kannada-speaking regions came together as one state on this day. In 1973 it took the name Karnataka. Every 1 November is celebrated as Kannada Rajyotsava.'},
+ {k:'f',t:'Words carved in time',b:'The Halmidi inscription, dated to around the 5th century CE, is among the earliest known records written in Kannada.'},
+ {k:'f',t:'A classical language',b:'Kannada was declared a classical language of India in 2008, honouring well over a thousand years of literature.'},
+ {k:'f',t:'The three gems',b:'Pampa, Ponna and Ranna, the great poets of the 10th century, are celebrated as the Ratnatraya, the three gems of Kannada literature.'},
+ {k:'f',t:'Voices of the Vachanas',b:'In the 12th century Basavanna and the Vachana poets wrote in simple, fearless Kannada about equality, work and devotion. Their words still guide people today.'},
+ {k:'f',t:'Eight Jnanpith Awards',b:'Kannada writers, from Kuvempu to Girish Karnad, have won eight Jnanpith Awards, India’s highest literary honour.'},
+ {k:'q',t:'Tradition in every rally',b:'Tradition is not just a memory. It is how we play: with honour, grace and fire.'},
+ {k:'f',t:'Heritage the world honours',b:'Hampi, Pattadakal and the Hoysala temples of Belur, Halebidu and Somanathapura are all UNESCO World Heritage Sites.'},
+ {k:'f',t:'Colours of the festival',b:'From the royal splendour of Mysuru Dasara to the thunder of Yakshagana drums, Karnataka celebrates its culture with music, colour and spirit.'},
+ {k:'tm',m:/kannad/i,kn:'ಕನ್ನಡದ ಕಲಿಗಳು',t:'Kannadada Kaligalu',b:'"The warriors of Kannada." Kali means a brave hero: this team carries the pride of the language itself, a heritage of more than 1,500 years.'},
+ {k:'tm',m:/chalukya/i,kn:'ಚಾಲುಕ್ಯ ಚಕ್ರವರ್ತಿಗಳು',t:'Chalukya Chakravartigalu',b:'"The Chalukya emperors." Ruling from Badami from the 6th century, the Chalukyas built the temples of Aihole and Pattadakal. Pulakeshin II famously halted Harsha at the Narmada.'},
+ {k:'tm',m:/hoysala/i,kn:'ಹೊಯ್ಸಳ ಸಾಮ್ರಾಟರು',t:'Hoysala Samrataru',b:'"The Hoysala sovereigns." Legend says the name comes from "Hoy, Sala!" ("Strike, Sala!") as young Sala fought a tiger. The dynasty gave the world the stone lacework of Belur and Halebidu.'},
+ {k:'tm',m:/vijayanag/i,kn:'ವಿಜಯನಗರ ವೀರರು',t:'Vijayanagara Veeraru',b:'"The heroes of Vijayanagara." Founded in 1336 by Harihara and Bukka, the empire reached its golden age under Krishnadevaraya. Its capital, Hampi, still amazes the world.'}
+];
+let prideIdx=0,prideT=null;
+function prideOn(){if(!EV)return false;return /rajyotsava|karnataka|kannada/i.test(EV.name||'')||TEAMS.some(t=>PRIDE.some(p=>p.m&&p.m.test(t.n)))}
+function prideSlides(){return PRIDE.filter(p=>p.k!=='tm'||TEAMS.some(t=>p.m.test(t.n))).map(p=>{if(p.k!=='tm')return p;const T=TEAMS.find(t=>p.m.test(t.n));return{...p,team:T}})}
+function prideBox(){const sl=prideSlides();
+ return `<section class="pride" aria-label="Pride of Karnataka"><div class="pride-h"><span>✦ Pride of Karnataka</span><span class="pride-sub">Between matches</span></div>
+ <div class="pride-track" id="prideTrack">${sl.map((p,i)=>`<article class="pride-s ${p.k}" style="${p.team?`--tc:${p.team.c}`:''}">
+  ${p.team?`<div class="pride-tm"><img alt="" src="${logoOf(p.team.k)}"><span>Team insight</span></div>`:`<div class="pride-tag">${p.k==='q'?'Rajyotsava':'Did you know?'}</div>`}
+  ${p.kn?`<div class="pride-kn">${p.kn}</div>`:''}<h3>${esc(p.t)}</h3><p>${esc(p.b)}</p></article>`).join('')}</div>
+ <div class="pride-dots">${sl.map((_,i)=>`<i data-pi="${i}"></i>`).join('')}</div></section>`}
+function prideGo(i,smooth){const tr=document.getElementById('prideTrack');if(!tr)return;const n=tr.children.length;if(!n)return;prideIdx=((i%n)+n)%n;
+ tr.scrollTo({left:prideIdx*tr.clientWidth,behavior:smooth?'smooth':'auto'});document.querySelectorAll('.pride-dots i').forEach((d,j)=>d.classList.toggle('on',j===prideIdx))}
+function prideRestore(){const tr=document.getElementById('prideTrack');if(!tr){clearInterval(prideT);prideT=null;return}
+ prideGo(prideIdx,false);if(!tr.dataset.b){tr.dataset.b=1;let st;tr.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const w=tr.clientWidth||1;prideIdx=Math.round(tr.scrollLeft/w);document.querySelectorAll('.pride-dots i').forEach((d,j)=>d.classList.toggle('on',j===prideIdx))},120)},{passive:true});
+  tr.addEventListener('pointerdown',()=>{tr.dataset.hold=Date.now()})}
+ if(!prideT)prideT=setInterval(()=>{const t=document.getElementById('prideTrack');if(!t||document.visibilityState!=='visible')return;if(Date.now()-(+t.dataset.hold||0)<9000)return;prideGo(prideIdx+1,true)},6500)}
+document.addEventListener('click',e=>{const d=e.target.closest('[data-pi]');if(!d)return;const t=document.getElementById('prideTrack');if(t)t.dataset.hold=Date.now();prideGo(+d.dataset.pi,true)});
+
 /* ---------- login ---------- */
 function loginView(){if(authMode==='up')return signupView();return `<div class="card stack" style="max-width:460px;margin:24px auto">${authTabs('in')}
  <h2 style="margin:0">Sign in</h2><p class="muted" style="margin:0">Organisers and scorers sign in. Players and fans open the live link — no account needed.</p>
@@ -862,7 +910,7 @@ function render(){lbTid=null;const v=R.v;const fsv=$('#fpSide')?.value,fw=$('#fp
  else html=v==='tscore'?tourScorer():v==='mscore'?(loaded?'<div class="card">Match not found. <a href="#">Home</a></div>':'<p class="muted">Loading match…</p>'):v==='tedit'?editView():v==='tnew'?newTourView():v==='mnew'?newMatchView():v==='practice'?practiceView():v==='preport'?reportView():v==='members'?membersView():'';
  app.innerHTML=html;
  if(cur&&scoringView){const s=$('#fpSide');if(s){if(fsv)s.value=fsv;fillWho();if(fw)$('#fpWho').value=fw}}
- viewWatch(lbTid);
+ viewWatch(lbTid);prideRestore();
  if(updReady)setTimeout(tryReload,300)}
 /* ---------- home ---------- */
 const sideName=(m,s)=>s==='A'?(m.sideA||(m.playersA||[]).join(' / ')):(m.sideB||(m.playersB||[]).join(' / '));
@@ -892,7 +940,7 @@ function tourView(){if(!EV)return !loaded?'<p class="muted">Loading tournament�
  return `<div class="stack">${evBanner()}${tabView()}${teamsBlock()}</div>`}
 function evBanner(){const e=EV,anyLive=matches.some(m=>m.status==='live');
  return `<section class="ev-ban ${anyLive?'compact':''}"><div class="ev-head">${e.logo?`<img src="${e.logo}" alt="">`:''}<div><h2>${esc(e.name)}</h2><span>${esc([e.org,e.dates,e.venue].filter(Boolean).join(' · '))}</span></div></div>
- ${e.poster?`<details class="ev-poster" ${anyLive?'':'open'}><summary>Tournament poster</summary><img src="${e.poster}" alt="${esc(e.name)} poster"></details>`:''}</section>`}
+ ${!anyLive&&prideOn()?prideBox():''}${e.poster?`<details class="ev-poster" ${anyLive||prideOn()?'':'open'}><summary>Tournament poster</summary><img src="${e.poster}" alt="${esc(e.name)} poster"></details>`:''}</section>`}
 function teamsBlock(){if(!TEAMS.length)return '';
  return `<details class="card tm-list"><summary><b style="font:700 22px 'Barlow Condensed',sans-serif">Teams &amp; players</b> <span class="muted">· ${TEAMS.length} teams</span></summary><div class="tm-grid">${TEAMS.map(t=>`<div class="tm-c" style="border-top:4px solid ${t.c}"><div class="teamopt"><img alt="" src="${logoOf(t.k)}" style="width:28px;height:34px;object-fit:cover;border-radius:5px"><b>${esc(t.n)}</b></div><ul>${t.p.map(([n,g])=>`<li>${esc(n)}${g?` <span class="muted">${g}</span>`:''}</li>`).join('')}</ul></div>`).join('')}</div></details>`}
 function tourScorer(){if(!EV)return loaded?'<div class="card">Tournament not found. <a href="#">Home</a></div>':'<p class="muted">Loading tournament…</p>';
@@ -1152,7 +1200,7 @@ app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.i
 addEventListener('beforeunload',e=>{if(edDirty){e.preventDefault();e.returnValue=''}});
 
 /* ---------- auto-update: reload to a new version only when it is safe ---------- */
-const BUILD='20261206g';let updReady=false,updTold=false;
+const BUILD='20261206h';let updReady=false,updTold=false;
 async function checkUpdate(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==BUILD){updReady=true;tryReload()}}catch(e){}}
 function updBusy(){if(cur||saving||pending||shareState||sheet)return true;if(edDirty||AP||CRED||apBusy||suBusy)return true;
  if(['tnew','mnew','tedit','members','signin'].includes(R.v))return true;
