@@ -978,7 +978,7 @@ function listen(){if(!fsdb)return;const k=wantKey();if(k===subKey&&(subs.length|
   e=>{clearTimeout(timer);loaded=true;loadNote='Live scores stopped updating ('+(e.code||'error')+'). Reload the page to reconnect.';render()}));
  if(k.startsWith('ev:')){const id=k.slice(3);
   on(doc(fsdb,'matches',id),s=>{const d=s.exists()?s.data():null;evMissing=!d;applyEvent(d&&d.kind==='event'?d:null)});
-  on(query(M,where('ev','==',id)),s=>{matches=docs(s)})}
+  on(query(M,where('ev','==',id)),s=>{matches=dedupeTies(docs(s))})}
  else if(k.startsWith('m:')){const id=k.slice(2);on(doc(fsdb,'matches',id),s=>{const d=s.exists()?s.data():null;matches=d?[d]:[];if(d)applyMatchSides(d)})}
  else if(k.startsWith('pr:')){const[,uid,mo]=k.split(':');on(doc(fsdb,'matches','practice_'+uid),s=>{PR=s.exists()?s.data():null});
   on(query(M,where('ev','==','practice'),where('owner','==',uid),where('month','==',mo)),s=>{matches=docs(s)})}
@@ -1320,7 +1320,7 @@ app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.i
 addEventListener('beforeunload',e=>{if(edDirty){e.preventDefault();e.returnValue=''}});
 
 /* ---------- auto-update: reload to a new version only when it is safe ---------- */
-const BUILD='20261206i';let updReady=false,updTold=false;
+const BUILD='20261206j';let updReady=false,updTold=false;
 async function checkUpdate(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==BUILD){updReady=true;tryReload()}}catch(e){}}
 function updBusy(){if(cur||saving||pending||shareState||sheet)return true;if(edDirty||AP||CRED||apBusy||suBusy)return true;
  if(['tnew','mnew','tedit','members','signin'].includes(R.v))return true;
@@ -1328,6 +1328,11 @@ function updBusy(){if(cur||saving||pending||shareState||sheet)return true;if(edD
 function tryReload(){if(!updReady)return;if(updBusy()){if(cur&&!updTold){updTold=true;toast('ShuttleBook update ready: it will load after this match')}return}location.reload()}
 setTimeout(checkUpdate,15000);setInterval(checkUpdate,4*60*1000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
+
+/* the same tie started twice (refresh / second phone): keep only the copy updated last */
+function dedupeTies(list){const best={};const key=m=>m.kind==='event'||!m.teamA||!m.teamB?null:[m.ev,String(m.type||''),m.tie,[m.teamA,m.teamB].sort().join('|')].join('~');
+ for(const m of list){const k=key(m);if(!k)continue;const b=best[k];if(!b||(m.updatedAt||m.createdAt||0)>(b.updatedAt||b.createdAt||0))best[k]=m}
+ return list.filter(m=>{const k=key(m);return !k||best[k]===m})}
 
 /* ---------- access requests, auto-generated logins & assignments ---------- */
 let ME=null,MEMBERS=[],REQUESTS=[],memUnsubs=[],authMode='in',suBusy=false,suErr='',suSent=false,SU={want:'scorer'};
