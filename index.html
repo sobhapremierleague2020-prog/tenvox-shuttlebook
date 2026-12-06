@@ -850,7 +850,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
 
 /* ---------- background music (only for chosen tournaments' live page) ---------- */
 const BGM_FILES={'sobha-rajyotsava-cup-2026-7ye5':'sobha-bgm.mp3'};
-const BGM_VOL=0.16;
+const BGM_VOL=0.08;
 const bgm={ctx:null,gain:null,src:null,buf:null,loading:null,playing:false,gated:false};
 function bgmFile(){return R.v==='tour'&&R.id&&BGM_FILES[R.id]?BGM_FILES[R.id]:null}
 function bgmPref(){try{return localStorage.getItem('tvxbgm')!=='off'}catch(e){return true}}
@@ -1359,7 +1359,7 @@ app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.i
 addEventListener('beforeunload',e=>{if(edDirty){e.preventDefault();e.returnValue=''}});
 
 /* ---------- auto-update: reload to a new version only when it is safe ---------- */
-const BUILD='20261206k';let updReady=false,updTold=false;
+const BUILD='20261206l';let updReady=false,updTold=false;
 async function checkUpdate(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==BUILD){updReady=true;tryReload()}}catch(e){}}
 function updBusy(){if(cur||saving||pending||shareState||sheet)return true;if(edDirty||AP||CRED||apBusy||suBusy)return true;
  if(['tnew','mnew','tedit','members','signin'].includes(R.v))return true;
