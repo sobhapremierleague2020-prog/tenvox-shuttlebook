@@ -424,6 +424,20 @@ body.sb-lock .bgm-btn{display:none}
 @media(max-width:520px){.ptable{font-size:13px}.ptable th,.ptable td{padding:7px 3px}.ptable .tn-r{display:none}.ptable .teamopt{gap:5px}.ptable .teamopt img{width:20px!important;height:24px!important}}
 @media(max-width:520px){.ptable .teamopt img{display:none}.ptable th:last-child,.ptable td:last-child{padding-right:6px}}
 @media(max-width:350px){.ptable{font-size:12px}.ptable th,.ptable td{padding:6px 2px}}
+/* THE GRAND FINALE */
+.gf-ban{margin:4px 0 12px;border-radius:18px;padding:14px 14px 12px;text-align:center;color:#1b1b1b;background:linear-gradient(120deg,#b8860b,#ffd23f 35%,#fff3b0 50%,#ffd23f 65%,#b8860b);background-size:200% 100%;animation:gfShine 4s linear infinite;box-shadow:0 8px 22px rgba(184,134,11,.35)}
+@keyframes gfShine{to{background-position:-200% 0}}
+.gf-t{font:900 22px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.12em}
+.gf-teams{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;font:800 15px/1.2 Barlow,sans-serif}
+.gf-teams span{display:flex;align-items:center;gap:6px;flex:1;min-width:0}.gf-teams span:first-child{justify-content:flex-end;text-align:right}
+.gf-teams img{width:28px;height:34px;object-fit:cover;border-radius:6px;flex:none}
+.gf-teams b{font:900 30px/1 'Barlow Condensed',sans-serif;background:#0f2a1f;color:#ffd23f;border-radius:10px;padding:6px 10px;flex:none}
+.gf-s{margin-top:8px;font:700 12px Barlow,sans-serif;letter-spacing:.04em;color:#5b4300}
+.lt.lt-gf{border:2px solid #ffd23f;box-shadow:0 0 0 3px rgba(255,210,63,.25),0 8px 24px rgba(184,134,11,.35)}
+.lt-gfr{margin:-2px 0 8px;text-align:center;font:900 13px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.16em;color:#1b1b1b;background:linear-gradient(90deg,#b8860b,#ffd23f,#b8860b);border-radius:8px;padding:6px}
+.rs.rs-gf{border:2px solid #ffd23f;background:linear-gradient(180deg,#fffaf0,#fff)}
+.rs-gfr{margin:-4px 0 8px;font:900 12px/1 'Barlow Condensed',Barlow,sans-serif;letter-spacing:.16em;color:#7a5b00}
+@media(max-width:400px){.gf-t{font-size:19px}.gf-teams{font-size:13px}.gf-teams b{font-size:24px}}
 
 </style>
 </head>
@@ -619,7 +633,7 @@ function scoreStrip(m){const sv=s=>m.serveTeam===s?'<span class="srv" title="Ser
 function liveView(){const m=cur,t=tieOf(m),A=team(m.teamA),B=team(m.teamB),w=winnerOf(m);
  const fpTot=s=>m.fp.filter(f=>f.side===s).reduce((a,f)=>a+f.pts,0);
  const order=m.swapped?['B','A']:['A','B'];
- return `<p style="margin:0 0 10px"><span class="pill ${m.status==='live'?'onair':''}">${m.status==='live'?'LIVE':'FINAL'}</span> ${isTour(m)?`<b>${esc(m.type)}</b> · ${esc(m.court)} · Tie ${m.tie}`:`<b>${esc(m.name||'Match')}</b>${m.court?' · '+esc(m.court):''}`} · ${t.c} · to ${m.target}${m.rule==='golden'?' (golden point)':' (deuce)'}</p>
+ return `<p style="margin:0 0 10px"><span class="pill ${m.status==='live'?'onair':''}">${m.status==='live'?'LIVE':'FINAL'}</span> ${isTour(m)?`<b>${esc(typeLbl(m.type))}</b> · ${esc(m.court)} · Tie ${m.tie}`:`<b>${esc(m.name||'Match')}</b>${m.court?' · '+esc(m.court):''}`} · ${t.c} · to ${m.target}${m.rule==='golden'?' (golden point)':' (deuce)'}</p>
  <div class="live"><div>${scoreStrip(m)}${courtView(m,true)}</div>
  <div class="stack">
   ${m.status==='live'&&!isMine(m)?lockBox(m,false):''}
@@ -675,7 +689,7 @@ function resultsBlock(compact){const enc=encounters();
  const fpRows=TEAMS.slice().sort((a,b)=>fp[b.k].pts-fp[a.k].pts);
  return `${pointsTable()}<div class="grid2" style="margin-top:14px">
  <div class="card"><h2 style="margin:0 0 6px">Encounters</h2>${enc.length?enc.map(e=>{const pts=k=>e.ties.filter(m=>m.status==='done'&&m.winner&&(m.winner==='A'?m.teamA:m.teamB)===k).length*10;
-  return `<div style="padding:10px 0;border-top:1px solid var(--line)"><div class="enc"><b>${esc(team(e.a).n)} <span class="num">${pts(e.a)}</span> – <span class="num">${pts(e.b)}</span> ${esc(team(e.b).n)}</b><span class="pill">${esc(e.type)}</span></div>
+  return `<div style="padding:10px 0;border-top:1px solid var(--line)"><div class="enc"><b>${esc(team(e.a).n)} <span class="num">${pts(e.a)}</span> – <span class="num">${pts(e.b)}</span> ${esc(team(e.b).n)}</b><span class="pill">${esc(typeLbl(e.type))}</span></div>
   <div class="muted">${e.ties.sort((x,y)=>x.tie-y.tie).map(m=>`Tie ${m.tie}: ${m.status==='live'?'<span class="pill onair">LIVE</span> ':''}${m.teamA===e.a?m.sA+'–'+m.sB:m.sB+'–'+m.sA}`).join(' · ')}</div></div>`}).join(''):'<p class="muted">No ties scored yet.</p>'}</div>
  <div class="card"><h2 style="margin:0 0 6px">Fair Play standings</h2><table><thead><tr><th>Team</th><th class="n">+</th><th class="n">−</th><th class="n">Points</th></tr></thead><tbody>
  ${fpRows.map(t=>`<tr><td><span class="teamopt"><img alt="" src="${logoOf(t.k)}" style="width:24px;height:28px;object-fit:cover;border-radius:4px">${esc(t.n)}</span></td><td class="n">${fp[t.k].good}</td><td class="n">${fp[t.k].bad}</td><td class="n"><b>${fp[t.k].pts>0?'+':''}${fp[t.k].pts}</b></td></tr>`).join('')}</tbody></table>
@@ -688,7 +702,7 @@ function liveCard(m,big){const A=team(m.teamA),B=team(m.teamB),t=tieOf(m),f=flag
   if(x.status==='live')return `<span class="chip on">T${tt.n} LIVE</span>`;const w=x.winner==='A'?x.teamA:x.teamB;const sc=x.teamA===m.teamA?x.sA+'–'+x.sB:x.sB+'–'+x.sA;
   return `<span class="chip" style="border-color:${team(w).c};background:${team(w).c}26" title="${esc(team(w).n)} won">T${tt.n} ${sc}</span>`}).join('');
  return `<article class="lv-card ${big?'big':''}" ${big?'':`data-watch="${m.id}" role="button" tabindex="0"`}>
- <div class="lv-meta"><span class="pill onair">● LIVE</span><span>${tour?`${esc(m.court)} · ${esc(m.type)} · Tie ${m.tie} · <b>${t.c}</b>`:`${m.court?esc(m.court)+' · ':''}<b>${t.c}</b>`} · to ${m.target}</span></div>
+ <div class="lv-meta"><span class="pill onair">● LIVE</span><span>${tour?`${esc(m.court)} · ${esc(typeLbl(m.type))} · Tie ${m.tie} · <b>${t.c}</b>`:`${m.court?esc(m.court)+' · ':''}<b>${t.c}</b>`} · to ${m.target}</span></div>
  <div class="lv-main">${side('A')}<div class="lv-num num ${m.serveTeam==='A'?'sa':''} ${m.serveTeam==='B'?'sb':''}"><span>${m.sA}</span><i>:</i><span>${m.sB}</span></div>${side('B')}</div>
  <div class="lv-pl">${m.playersA.map(short).map(esc).join(' / ')||esc(A.n)} <i>vs</i> ${m.playersB.map(short).map(esc).join(' / ')||esc(B.n)}</div>
  ${f?`<div class="lv-flag ${f.startsWith('GOLDEN')?'g':''}">${esc(f)}</div>`:''}
@@ -697,7 +711,7 @@ function liveCard(m,big){const A=team(m.teamA),B=team(m.teamB),t=tieOf(m),f=flag
  </article>`}
 function latestCard(){const done=matches.filter(m=>m.status==='done').sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));if(!done.length)return '';
  const m=done[0],e=encOf(m),A=team(m.teamA),B=team(m.teamB),w=team(m.winner==='A'?m.teamA:m.teamB);
- return `<article class="lv-card"><div class="lv-meta"><span class="pill">LATEST RESULT</span><span>${esc(m.type)} · Tie ${m.tie} · ${tieOf(m).c}</span></div>
+ return `<article class="lv-card"><div class="lv-meta"><span class="pill">LATEST RESULT</span><span>${esc(typeLbl(m.type))} · Tie ${m.tie} · ${tieOf(m).c}</span></div>
  <div class="lv-main"><div class="lv-t"><img alt="" src="${logoOf(A.k)}"><div><b>${esc(A.n)}</b></div></div><div class="lv-num num"><span>${m.sA}</span><i>:</i><span>${m.sB}</span></div><div class="lv-t r"><img alt="" src="${logoOf(B.k)}"><div><b>${esc(B.n)}</b></div></div></div>
  <div class="lv-srv">🏆 ${esc(w.n)} won the tie · Encounter ${esc(A.n)} ${e.pts[m.teamA]||0} – ${e.pts[m.teamB]||0} ${esc(B.n)}</div></article>`}
 let installEvt=null,pinOpen=false;
@@ -716,6 +730,8 @@ function watchView(){const live=matches.filter(m=>m.status==='live').sort((a,b)=
  ${focus?liveBoard(live,focus)+pinBar()
  :loaded?`<section class="lv-hero"><h2 class="lv-h">No tie in play right now</h2><p class="muted" style="margin:0 0 10px">Scores appear here the moment the umpire starts a match.</p>${latestCard()}</section>`:''}
   ${resultsBlock(false)}</div>`}
+const isFinale=m=>!!m&&m.type==='Final';
+function typeLbl(t){return t==='Final'?'The Grand Finale':(t||'')}
 let viewN=0,viewTot=0,viewT=null,viewTid=null,lbTid=null;
 const viewSid=(()=>{let s='';try{s=localStorage.getItem('tvxvid')||'';if(!s){s=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem('tvxvid',s)}}catch(e){s=Math.random().toString(36).slice(2,12)}return s})();
 function viewPaint(){document.querySelectorAll('.lb-views').forEach(e=>{e.hidden=!viewN;const b=e.querySelectorAll('b');b[0].textContent=viewN;b[1].textContent=viewTot})}
@@ -727,13 +743,13 @@ const lastSc={};
 function liveTile(m,sel,rk){const A=team(m.teamA),B=team(m.teamB),t=tieOf(m),f=flagOf(m),tour=isTour(m),e=tour?encOf(m):null;
  const key=m.id,prev=lastSc[key]||{};const bumpA=prev.a!=null&&prev.a!==m.sA,bumpB=prev.b!=null&&prev.b!==m.sB;lastSc[key]={a:m.sA,b:m.sB};
  const row=(s,T,P,sc,bump)=>`<div class="lt-row ${(s==='A'?m.sA>m.sB:m.sB>m.sA)?'lead':''}" style="--cb:${edge(T.c)}"><i class="lt-bar"></i>${tour?`<img alt="" src="${logoOf(T.k)}">`:''}<div class="lt-n"><b>${rk&&rk[T.k]?`<span class="lt-rk ${rk[T.k]===1?'top':''}" title="Position in the points table">#${rk[T.k]}</span>`:''}<span class="lt-nm">${esc(T.n)}</span></b><span>${P.map(short).map(esc).join(' / ')||'&nbsp;'}</span></div><div class="lt-sc num">${m.serveTeam===s?'<i class="lt-srv" title="Serving"></i>':''}<span class="${bump?'bump':''}">${sc}</span></div></div>`;
- return `<article class="lt ${sel?'sel':''}" data-watch="${m.id}" role="button" tabindex="0" aria-label="${esc(A.n)} ${m.sA}, ${esc(B.n)} ${m.sB}">
- <div class="lt-top"><span class="lt-court">${esc(m.court||'LIVE')}</span><span class="lt-what">${tour?`Match ${m.tie}/${TIES.length||8} · `:''}${esc(t.c)}</span>${f?`<span class="lt-flag">${esc(String(f).split(' · ')[0])}</span>`:`<span class="lt-to">to ${m.target}</span>`}</div>
+ return `<article class="lt ${sel?'sel':''} ${isFinale(m)?'lt-gf':''}" data-watch="${m.id}" role="button" tabindex="0" aria-label="${esc(A.n)} ${m.sA}, ${esc(B.n)} ${m.sB}">
+ ${isFinale(m)?'<div class="lt-gfr">🏆 THE GRAND FINALE</div>':''}<div class="lt-top"><span class="lt-court">${esc(m.court||'LIVE')}</span><span class="lt-what">${tour?`Match ${m.tie}/${TIES.length||8} · `:''}${esc(t.c)}</span>${f?`<span class="lt-flag">${esc(String(f).split(' · ')[0])}</span>`:`<span class="lt-to">to ${m.target}</span>`}</div>
  ${row('A',A,m.playersA,m.sA,bumpA)}${row('B',B,m.playersB,m.sB,bumpB)}
  ${tour&&e?`<div class="lt-enc"><span>Tie score</span><b>${esc(A.n.split(' ')[0])} ${e.pts[m.teamA]||0} – ${e.pts[m.teamB]||0} ${esc(B.n.split(' ')[0])}</b></div>`:''}
  </article>`}
-function liveBoard(live,focus){lbTid=focus&&(focus.ev||focus.id)||null;let rk=null;if(isTour(focus)&&leagueDone().length){rk={};standings().forEach(r=>rk[r.t.k]=r.pos)}return `<section class="lb-wrap"><div class="lb-head"><h2 class="lv-h lb-title" style="margin:0">Live now</h2><span class="lb-right"><span class="lb-views" ${viewN?'':'hidden'} title="Watching now · total views of this page"><span class="lv-now">👁 <b>${viewN}</b> watching</span><span class="lv-tot"> · <b>${viewTot}</b> views</span></span><span class="lb-count"><i></i>${live.length} court${live.length>1?'s':''}</span></span></div>
- <div class="lb">${live.map(m=>liveTile(m,live.length>1&&m===focus,rk)).join('')}</div>
+function liveBoard(live,focus){lbTid=focus&&(focus.ev||focus.id)||null;let rk=null;if(isTour(focus)&&leagueDone().length){rk={};standings().forEach(r=>rk[r.t.k]=r.pos)}return `<section class="lb-wrap"><div class="lb-head"><h2 class="lv-h lb-title" style="margin:0">${live.some(isFinale)?'Live · Final':'Live now'}</h2><span class="lb-right"><span class="lb-views" ${viewN?'':'hidden'} title="Watching now · total views of this page"><span class="lv-now">👁 <b>${viewN}</b> watching</span><span class="lv-tot"> · <b>${viewTot}</b> views</span></span><span class="lb-count"><i></i>${live.length} court${live.length>1?'s':''}</span></span></div>
+ ${gfBanner(live)}<div class="lb">${live.map(m=>liveTile(m,live.length>1&&m===focus,rk)).join('')}</div>
  <details class="lv-courtbox lb-court" ${matchMedia('(min-width:861px)').matches?'open':''}><summary>Court view · ${esc(focus.court||'')} <span class="muted">(tap a match above to switch)</span></summary>${courtView(focus,false)}${focus.serveTeam?`<div class="lv-srv" style="margin-top:6px">${srvLine(focus)}</div>`:''}</details></section>`}
 
 /* ---------- live page tabs: Live · Results · Points table ---------- */
@@ -756,7 +772,7 @@ function resultsList(){const done=matches.filter(m=>m.status==='done').sort((a,b
  if(!done.length)return `<div class="card"><p class="muted" style="margin:0">No match finished yet. Results appear here as soon as a match ends.</p></div>`;
  return `<div class="rs-list">${done.map(m=>{const A=team(m.teamA),B=team(m.teamB),t=tieOf(m),e=encOf(m),wA=m.winner?m.winner==='A':m.sA>m.sB;
   const row=(T,P,sc,w)=>`<div class="rs-row ${w?'win':''}"><img alt="" src="${logoOf(T.k)}"><div class="rs-n"><b>${esc(T.n)}</b><span>${P.map(short).map(esc).join(' / ')||'&nbsp;'}</span></div>${w?'<span class="rs-w">WON</span>':''}<span class="rs-sc num">${sc}</span></div>`;
-  return `<article class="rs"><div class="rs-top"><span>Match ${m.tie}/${TIES.length||8} · ${esc(t.c)}</span><span>${esc([m.court,hhmm(m.endedAt||m.updatedAt)].filter(Boolean).join(' · '))}</span></div>
+  return `<article class="rs ${isFinale(m)?'rs-gf':''}">${isFinale(m)?'<div class="rs-gfr">🏆 THE GRAND FINALE</div>':''}<div class="rs-top"><span>Match ${m.tie}/${TIES.length||8} · ${esc(t.c)}</span><span>${esc([m.court,hhmm(m.endedAt||m.updatedAt)].filter(Boolean).join(' · '))}</span></div>
   ${row(A,m.playersA||[],m.sA,wA)}${row(B,m.playersB||[],m.sB,!wA)}
   <div class="rs-enc"><span>Tie score</span><b>${esc(A.n.split(' ')[0])} ${e.pts[m.teamA]||0} – ${e.pts[m.teamB]||0} ${esc(B.n.split(' ')[0])}</b></div>
   <button class="rs-sb" data-sb="${m.id}"><span class="rs-sbl">SB</span><span>Insights <em>· match story &amp; scorecard</em></span><i>›</i></button></article>`}).join('')}</div>`}
@@ -865,7 +881,7 @@ function sbView(m){const A=team(m.teamA),B=team(m.teamB),t=tieOf(m),st=sbStats(m
  const firsts=st.ok?`<div class="sb-firsts">${st.firsts.map(f=>`<div><span>First to ${f.v}</span><b style="color:${f.who==='A'?ca:cb}">${esc(F[f.who])}</b><em>${sc(f.s)}</em></div>`).join('')}</div>`:'';
  return `<div class="sb-ov" role="dialog" aria-modal="true" aria-label="SB Insights"><div class="sb-card">
  <div class="sb-top"><div class="sb-brand"><span>SB</span>INSIGHTS</div><button class="sb-x" data-sbx aria-label="Close">✕</button></div>
- <div class="sb-meta">${esc(EV?EV.name:'')} · Match ${m.tie}/${TIES.length||8} · ${esc(t.c)}${m.court?' · '+esc(m.court):''}${m.endedAt?' · '+hhmm(m.endedAt):''}</div>
+ <div class="sb-meta">${esc(EV?EV.name:'')}${isFinale(m)?' · <b style="color:#ffd23f">🏆 The Grand Finale</b>':''} · Match ${m.tie}/${TIES.length||8} · ${esc(t.c)}${m.court?' · '+esc(m.court):''}${m.endedAt?' · '+hhmm(m.endedAt):''}</div>
  <div class="sb-score">${row('A',A,m.playersA,m.sA,ca)}${row('B',B,m.playersB,m.sB,cb)}</div>
  <div class="sb-tag"><div class="sb-kn">${tag.kn}</div><div class="sb-en">${esc(tag.en)}</div></div>
  <div class="sb-tiles">${tiles.map(([l,v,s])=>`<div><span>${l}</span><b class="num">${v}</b><em>${esc(s||'')}</em></div>`).join('')}</div>
@@ -874,7 +890,7 @@ function sbView(m){const A=team(m.teamA),B=team(m.teamB),t=tieOf(m),st=sbStats(m
  <div class="sb-foot"><button class="sb-share" data-sbshare="${m.id}">📤 Share on WhatsApp</button><span>TENVOX ShuttleBook</span></div>
  </div></div>`}
 function sbText(m){const A=team(m.teamA),B=team(m.teamB),st=sbStats(m),tag=sbTag(st),W=st.win==='A'?A:B;
- let s=`🏸 *SB Insights* · ${EV?EV.name:''}\nMatch ${m.tie} · ${tieOf(m).c}\n*${A.n} ${m.sA} – ${m.sB} ${B.n}*\n${W.n} won ✅\n\n${tag.kn}\n_${tag.en}_\n`;
+ let s=`🏸 *SB Insights* · ${EV?EV.name:''}${isFinale(m)?'\n🏆 *THE GRAND FINALE*':''}\nMatch ${m.tie} · ${tieOf(m).c}\n*${A.n} ${m.sA} – ${m.sB} ${B.n}*\n${W.n} won ✅\n\n${tag.kn}\n_${tag.en}_\n`;
  if(st.ok){const lr=st.run.A.v>=st.run.B.v?'A':'B';s+=`\n🔥 Longest run: ${st.run[lr].v} points (${team(lr==='A'?m.teamA:m.teamB).n})\n🔁 Lead changes: ${st.lc}`;if(st.deficit.v>=3)s+=`\n💪 Came back from ${st.deficit.v} points down`}
  return s+`\n\nFull scorecard: ${BASE}#t/${EV?EV.id:''}`}
 function sbOpen(id){const m=matches.find(x=>x.id===id);if(!m)return;sbClose();const d=document.createElement('div');d.id='sbRoot';d.innerHTML=sbView(m);document.body.appendChild(d);document.body.classList.add('sb-lock');d.querySelector('.sb-x')?.focus()}
@@ -944,6 +960,9 @@ function awText(){const D=awData(),done=EV&&EV.estatus==='completed';let s=`🏸
 document.addEventListener('click',e=>{const m=e.target.closest('[data-awmore]');if(m){e.preventDefault();awOpen[m.dataset.awmore]=!awOpen[m.dataset.awmore];render();return}
  if(e.target.closest('[data-awshare]')){e.preventDefault();window.open('https://wa.me/?text='+encodeURIComponent(awText()),'_blank')}});
 
+function gfBanner(live){const m=live.find(isFinale);if(!m)return '';const A=team(m.teamA),B=team(m.teamB),e=encOf(m);
+ return `<div class="gf-ban"><div class="gf-t">🏆 THE GRAND FINALE 🏆</div><div class="gf-teams"><span><img alt="" src="${logoOf(A.k)}">${esc(A.n)}</span><b class="num">${e?e.pts[m.teamA]||0:0} – ${e?e.pts[m.teamB]||0:0}</b><span>${esc(B.n)}<img alt="" src="${logoOf(B.k)}"></span></div><div class="gf-s">${esc(EV&&EV.name||'')} · who lifts the cup?</div></div>`}
+
 /* ---------- login ---------- */
 function loginView(){if(authMode==='up')return signupView();return `<div class="card stack" style="max-width:460px;margin:24px auto">${authTabs('in')}
  <h2 style="margin:0">Sign in</h2><p class="muted" style="margin:0">Organisers and scorers sign in. Players and fans open the live link — no account needed.</p>
@@ -1000,7 +1019,7 @@ async function makePoster(kind,m){try{await document.fonts.ready}catch(e){}
  const lg=await loadImg(posterLogo(m));if(lg){c.save();rr(c,W/2-80,36,160,160,22);c.clip();c.drawImage(lg,W/2-80,36,160,160);c.restore()}
  c.textAlign='center';c.textBaseline='middle';{const ttl=posterTitle(m).toUpperCase();const tfs=fitText(c,ttl,W-90,70,'800',F);c.font=`800 ${tfs}px ${F}`;c.fillStyle=goldFill(c,250,40);c.fillText(ttl,W/2,250)}
  const A=team(m.teamA),B=team(m.teamB),e=encOf(m);const done=e.ties.filter(x=>x.status==='done');const complete=done.length>=TIES.length;
- if(!isTour(m))kind='tie';const sub=!isTour(m)?(m.status==='done'?'MATCH RESULT':'LIVE SCORE')+' · '+tieOf(m).c.toUpperCase():kind==='enc'?(complete?'MATCH RESULT':'MATCH UPDATE')+' · '+String(m.type).toUpperCase():'TIE '+m.tie+' RESULT · '+tieOf(m).c.toUpperCase();
+ if(!isTour(m))kind='tie';const sub=!isTour(m)?(m.status==='done'?'MATCH RESULT':'LIVE SCORE')+' · '+tieOf(m).c.toUpperCase():kind==='enc'?(complete?'MATCH RESULT':'MATCH UPDATE')+' · '+typeLbl(m.type).toUpperCase():'TIE '+m.tie+' RESULT · '+tieOf(m).c.toUpperCase();
  c.font=`700 30px ${FB}`;const sw=c.measureText(sub).width+60;c.fillStyle='#e9b445';rr(c,W/2-sw/2,292,sw,54,27);c.fill();c.fillStyle='#2a1c00';c.fillText(sub,W/2,320);
  // teams band
  const pa=kind==='enc'?(e.pts[m.teamA]||0):m.sA,pb=kind==='enc'?(e.pts[m.teamB]||0):m.sB;const wk=kind==='enc'?(complete?(pa>pb?m.teamA:pb>pa?m.teamB:null):null):(m.winner==='A'?m.teamA:m.teamB);
@@ -1426,7 +1445,7 @@ app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.i
 addEventListener('beforeunload',e=>{if(edDirty){e.preventDefault();e.returnValue=''}});
 
 /* ---------- auto-update: reload to a new version only when it is safe ---------- */
-const BUILD='20261206n';let updReady=false,updTold=false;
+const BUILD='20261206o';let updReady=false,updTold=false;
 async function checkUpdate(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==BUILD){updReady=true;tryReload()}}catch(e){}}
 function updBusy(){if(cur||saving||pending||shareState||sheet)return true;if(edDirty||AP||CRED||apBusy||suBusy)return true;
  if(['tnew','mnew','tedit','members','signin'].includes(R.v))return true;
