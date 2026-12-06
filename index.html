@@ -163,7 +163,7 @@ body.mscore{overflow:hidden}body.mscore header{display:none}body.mscore main{pad
 .ms-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;font-size:14px;color:#cfe3da}
 .ms-top button{min-height:44px;min-width:52px;font-size:26px;line-height:1;background:#1c2c25;color:#fff;border-radius:12px;padding:0 10px}
 .ms-board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:6px;padding:0 10px}
-.ms-team{background:#13211c;border-radius:14px;padding:8px 10px;text-align:center;border-top:5px solid var(--c)}
+.ms-team{background:#13211c;border-radius:14px;padding:8px 10px;text-align:center;border-top:5px solid var(--cb,var(--c))}
 .ms-team.srvside{box-shadow:inset 0 0 0 2px var(--gold)}
 .ms-tn{font:700 16px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ms-pl{font-size:12px;color:#a9c7bb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -180,7 +180,7 @@ body.mscore{overflow:hidden}body.mscore header{display:none}body.mscore main{pad
 .ms-act{flex:none;padding:6px 10px 10px;display:grid;gap:10px;background:#0d1f19;border-top:1px solid #1f3129}
 .ms-last{text-align:center;font-size:14px;color:#cfe3da;min-height:20px}
 .ms-pads{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.ms-plus{min-height:clamp(96px,16vh,140px);border-radius:18px;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.ms-plus{min-height:clamp(96px,16vh,140px);border-radius:18px;background:var(--c);color:var(--ci,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
 .ms-plus b{font:800 44px/1 "Barlow Condensed",sans-serif}.ms-plus span{font:700 14px Barlow,sans-serif;max-width:100%;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ms-plus:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35);filter:brightness(1.1)}
 .ms-sec{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
@@ -191,10 +191,10 @@ body.mscore{overflow:hidden}body.mscore header{display:none}body.mscore main{pad
 .ms-done{text-align:center;font:700 18px "Barlow Condensed",sans-serif;color:var(--gold);padding:8px}
 .ms-ask{text-align:center;font:800 20px "Barlow Condensed",sans-serif;color:var(--gold)}
 .ms-srvgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ms-srvteam{display:grid;gap:8px;border-top:4px solid var(--c);background:#13211c;border-radius:12px;padding:8px}
+.ms-srvteam{display:grid;gap:8px;border-top:4px solid var(--cb,var(--c));background:#13211c;border-radius:12px;padding:8px}
 .ms-srvteam>span{font:700 14px Barlow,sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ms-srvteam button{min-height:50px;background:var(--c);color:#fff;font-size:17px;border-radius:12px}
-.ms-srvteam .ms-swapside{min-height:38px;background:#24352e;font-size:13px}
+.ms-srvteam button{min-height:50px;background:var(--c);color:var(--ci,#fff);font-size:17px;border-radius:12px}
+.ms-srvteam .ms-swapside{min-height:38px;background:#24352e;color:#fff;font-size:13px}
 .ms-sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:8}
 .ms-sheet{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--panel);color:var(--ink);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:85dvh;overflow:auto;-webkit-user-select:text;user-select:text}
 .ms-item{display:block;width:100%;text-align:left;min-height:54px;margin-bottom:8px;background:var(--line);font-size:17px;border-radius:12px;padding:0 16px}
@@ -325,9 +325,12 @@ function applyMatchSides(m){EV=null;
 const isTour=m=>!!(m&&m.ev&&m.ev!=='single'&&m.ev!=='practice');
 function logoOf(k){if(LOGO[k])return LOGO[k];const t=team(k);const ini=String(t.n||'?').replace(/[^\p{L}\p{N}\s/&]/gu,'').split(/[\s/&]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
  return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"><rect width="100" height="120" rx="14" fill="${t.c}"/><text x="50" y="76" font-family="Arial,sans-serif" font-weight="700" font-size="46" fill="#fff" text-anchor="middle">${esc(ini)}</text></svg>`)}
-const TYPES=['League','Quarter Final','Semi Final 1','Semi Final 2','Final','Exhibition'];
+const TYPES=['League','Play-off','Quarter Final','Semi Final 1','Semi Final 2','Final','Exhibition'];
 const FP={good:{t:'Good sportsmanship',p:1},warn:{t:'Warning',p:-1},yellow:{t:'Yellow card',p:-2},red:{t:'Red card',p:-5}};
 const team=k=>TEAMS.find(t=>t.k===k)||{k,n:String(k||'?'),c:'#6b7c75',p:[]};
+function lumOf(c){const h=String(c||'').replace('#','');if(!/^[0-9a-f]{6}$/i.test(h))return .3;const v=[0,2,4].map(i=>{const x=parseInt(h.substr(i,2),16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+const ink=c=>lumOf(c)>.45?'#111111':'#ffffff';const edge=c=>lumOf(c)<.03?'#8a9a94':c;
+const tcv=c=>`--c:${c};--ci:${ink(c)};--cb:${edge(c)}`;
 const short=n=>n==='Muthunagarajan'?'Muthu':n.split(' ')[0];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
@@ -486,7 +489,7 @@ function liveView(){const m=cur,t=tieOf(m),A=team(m.teamA),B=team(m.teamB),w=win
   ${!m.serveTeam&&m.status==='live'?`<div class="note">Who serves first? Tap that player on the court. Use ⇄ Swap to set who stands in the right court.</div>`:''}
   ${showInterval&&m.status==='live'?`<div class="note">Interval at ${Math.ceil(m.target/2)}. Change ends now? <button id="ivYes" class="btn-gold" style="margin-left:8px">Change court</button> <button id="ivNo">Not now</button></div>`:''}
   <div class="pads">${order.map(s=>{const T=s==='A'?A:B;return `<div class="pad" style="background:${T.c}22;border:2px solid ${T.c}"><div class="pn">${esc(T.n)}</div>
-   <button class="plus" data-pt="${s}" style="background:${T.c}" ${m.status!=='live'||w||!isMine(m)?'disabled':''} aria-label="Point to ${esc(T.n)}">+1</button>
+   <button class="plus" data-pt="${s}" style="background:${T.c};color:${ink(T.c)};box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)" ${m.status!=='live'||w||!isMine(m)?'disabled':''} aria-label="Point to ${esc(T.n)}">+1</button>
    <button class="minus" data-minus="${s}" ${(m.hist||[]).length?'':'disabled'} aria-label="Remove last point of ${esc(T.n)}">−</button></div>`}).join('')}</div>
   <div class="row deskctl"><button id="undo" ${(m.hist||[]).length?'':'disabled'}>↶ Undo last point</button><button id="swapCourt">⇆ Change court</button></div>
   ${w&&m.status==='live'?`<button class="btn-gold btn-big deskctl" id="finish">Confirm result · ${esc(team(w==='A'?m.teamA:m.teamB).n)} win ${Math.max(m.sA,m.sB)}–${Math.min(m.sA,m.sB)}</button>`:''}
@@ -500,7 +503,7 @@ function liveView(){const m=cur,t=tieOf(m),A=team(m.teamA),B=team(m.teamB),w=win
   <div class="row"><button id="handover">🔄 Swap scorer</button><button id="back">← Back to setup</button><button id="del" style="${confirmDel?'background:var(--red);color:#fff':''}">${confirmDel?'Tap again to delete this tie':'Delete tie'}</button></div>
  </div></div>
  <div class="mbar">${w&&m.status==='live'?`<button class="btn-gold mfinish" id="finish2">✔ Confirm · ${esc(team(w==='A'?m.teamA:m.teamB).n)} win ${Math.max(m.sA,m.sB)}–${Math.min(m.sA,m.sB)}</button><button class="mundo" id="undo2">↶</button>`:
-  order.map((s,i)=>{const T=s==='A'?A:B,sc=s==='A'?m.sA:m.sB;return `${i===1?`<div class="mmid"><button class="mundo" id="undo3" ${(m.hist||[]).length?'':'disabled'} aria-label="Undo last point">↶</button><button class="mundo" id="swap3" aria-label="Change court">⇆</button></div>`:''}<div class="mteam"><button class="mplus" data-pt="${s}" style="background:${T.c}" ${m.status!=='live'?'disabled':''} aria-label="Point to ${esc(T.n)}"><span>${esc(short(T.n.split(' ')[0]))}</span><b>${sc}</b><i>+1</i></button><button class="mminus" data-minus="${s}" ${(m.hist||[]).length?'':'disabled'} aria-label="Remove last point of ${esc(T.n)}">−</button></div>`}).join('')}</div>`}
+  order.map((s,i)=>{const T=s==='A'?A:B,sc=s==='A'?m.sA:m.sB;return `${i===1?`<div class="mmid"><button class="mundo" id="undo3" ${(m.hist||[]).length?'':'disabled'} aria-label="Undo last point">↶</button><button class="mundo" id="swap3" aria-label="Change court">⇆</button></div>`:''}<div class="mteam"><button class="mplus" data-pt="${s}" style="background:${T.c};color:${ink(T.c)};box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)" ${m.status!=='live'?'disabled':''} aria-label="Point to ${esc(T.n)}"><span>${esc(short(T.n.split(' ')[0]))}</span><b>${sc}</b><i>+1</i></button><button class="mminus" data-minus="${s}" ${(m.hist||[]).length?'':'disabled'} aria-label="Remove last point of ${esc(T.n)}">−</button></div>`}).join('')}</div>`}
 /* ---------- watch + results ---------- */
 function encounters(){const groups={},out=[];
  const list=matches.filter(m=>m.status==='done'||m.status==='live').slice().sort((x,y)=>(x.createdAt||x.updatedAt||0)-(y.createdAt||y.updatedAt||0));
@@ -516,7 +519,8 @@ function tableFrom(encs){const st={};for(const t of TEAMS)st[t.k]={P:0,W:0,L:0,T
   st[e.a].PTS+=pts[e.a];st[e.b].PTS+=pts[e.b];st[e.a].P++;st[e.b].P++;
   if(pts[e.a]>pts[e.b]){st[e.a].W++;st[e.b].L++}else if(pts[e.b]>pts[e.a]){st[e.b].W++;st[e.a].L++}}
  const h2h=(x,y)=>{let p=0;for(const e of encs){if(!((e.a===x&&e.b===y)||(e.a===y&&e.b===x)))continue;for(const m of e.ties)if(m.status==='done'&&m.winner){const w=m.winner==='A'?m.teamA:m.teamB;p+=w===x?10:w===y?-10:0}}return p};
- const cmp=(x,y)=>st[y.k].PTS-st[x.k].PTS||st[y.k].R-st[x.k].R||st[y.k].W-st[x.k].W||-h2h(x.k,y.k);
+ const po=(x,y)=>matches.some(m=>m.type==='Play-off'&&m.status==='done'&&m.winner&&((m.teamA===x&&m.teamB===y&&m.winner==='A')||(m.teamB===x&&m.teamA===y&&m.winner==='B')))?1:0;
+ const cmp=(x,y)=>st[y.k].PTS-st[x.k].PTS||st[y.k].R-st[x.k].R||(po(y.k,x.k)-po(x.k,y.k))||st[y.k].W-st[x.k].W||-h2h(x.k,y.k);
  const rows=TEAMS.slice().sort(cmp).map(t=>({t,s:st[t.k]}));
  let pos=0;rows.forEach((r,i)=>{if(i===0||cmp(rows[i-1].t,r.t)!==0)pos=i+1;r.pos=pos});return rows}
 function standings(){const encs=completeEncounters();const rows=tableFrom(encs);
@@ -600,14 +604,14 @@ function padColors(m){const ca=team(m.teamA).c;let cb=team(m.teamB).c;if(hexd(ca
 function mobileLiveView(){const m=cur,t=tieOf(m),A0=team(m.teamA),B0=team(m.teamB),w=winnerOf(m);const PC=padColors(m);const A={...A0,c:PC.A},B={...B0,c:PC.B};
  const order=m.swapped?['B','A']:['A','B'];const T=s=>s==='A'?A:B,S=s=>s==='A'?m.sA:m.sB,P=s=>s==='A'?m.playersA:m.playersB;
  const f=flagOf(m);
- const scoreCol=s=>`<div class="ms-team ${m.serveTeam===s?'srvside':''}" style="--c:${T(s).c}"><div class="ms-tn">${esc(T(s).n)}</div><div class="ms-pl">${P(s).map(short).map(esc).join(' / ')||'&nbsp;'}</div><div class="ms-sc num">${S(s)}</div>${m.serveTeam===s?'<div class="ms-srv">● SERVING</div>':'<div class="ms-srv off">&nbsp;</div>'}</div>`;
+ const scoreCol=s=>`<div class="ms-team ${m.serveTeam===s?'srvside':''}" style="${tcv(T(s).c)}"><div class="ms-tn">${esc(T(s).n)}</div><div class="ms-pl">${P(s).map(short).map(esc).join(' / ')||'&nbsp;'}</div><div class="ms-sc num">${S(s)}</div>${m.serveTeam===s?'<div class="ms-srv">● SERVING</div>':'<div class="ms-srv off">&nbsp;</div>'}</div>`;
  let actions='';
  if(m.status==='live'&&!isMine(m)){actions=lockBox(m,true)}
  else if(m.status!=='live'){actions=`<div class="ms-done">Result saved · ${esc(team(m.winner==='A'?m.teamA:m.teamB).n)} won ${Math.max(m.sA,m.sB)}–${Math.min(m.sA,m.sB)}</div><div class="ms-sec"><button class="ms-share" id="shareEnc">📤 Share match poster</button>${isTour(m)?'<button class="ms-share2" id="shareTie">📤 Tie poster</button>':''}</div><button class="ms-wide" id="back">← Back${isTour(m)?' to tie list':''}</button>`}
- else if(!m.serveTeam){actions=`<div class="ms-ask">Who serves first?</div><div class="ms-last">Tap the player who will serve. Use ⇄ to switch who stands in the right court.</div><div class="ms-srvgrid">${order.map(s=>`<div class="ms-srvteam" style="--c:${T(s).c}"><span>${esc(T(s).n)}</span>${P(s).map(n=>`<button data-srv="${s}|${esc(n)}">${esc(short(n))}</button>`).join('')}<button class="ms-swapside" data-swap="${s}">⇄ Swap sides</button></div>`).join('')}</div>`}
+ else if(!m.serveTeam){actions=`<div class="ms-ask">Who serves first?</div><div class="ms-last">Tap the player who will serve. Use ⇄ to switch who stands in the right court.</div><div class="ms-srvgrid">${order.map(s=>`<div class="ms-srvteam" style="${tcv(T(s).c)}"><span>${esc(T(s).n)}</span>${P(s).map(n=>`<button data-srv="${s}|${esc(n)}">${esc(short(n))}</button>`).join('')}<button class="ms-swapside" data-swap="${s}">⇄ Swap sides</button></div>`).join('')}</div>`}
  else if(w){actions=`<button class="ms-confirm" id="finish2">✔ Confirm result<br><small>${esc(team(w==='A'?m.teamA:m.teamB).n)} win ${Math.max(m.sA,m.sB)}–${Math.min(m.sA,m.sB)}</small></button><button class="ms-wide ms-undo" id="undo2">↶ Undo last point</button>`}
  else{actions=`<div class="ms-last">${esc(lastMsg||'Tap the team that won the rally')}</div>
-  <div class="ms-pads">${order.map(s=>`<button class="ms-plus" data-pt="${s}" style="--c:${T(s).c}" aria-label="Point to ${esc(T(s).n)}"><b>+1</b><span>${esc(T(s).n)}</span></button>`).join('')}</div>
+  <div class="ms-pads">${order.map(s=>`<button class="ms-plus" data-pt="${s}" style="${tcv(T(s).c)}" aria-label="Point to ${esc(T(s).n)}"><b>+1</b><span>${esc(T(s).n)}</span></button>`).join('')}</div>
   <div class="ms-sec"><button id="undo3" class="ms-undo" ${(m.hist||[]).length?'':'disabled'}>↶ Undo last point</button><button id="swap3">⇆ Change ends</button></div>`}
  const ivl=showInterval&&m.status==='live'?`<div class="ms-iv">Interval at ${Math.ceil(m.target/2)} — change ends? <button id="ivYes">Change</button><button id="ivNo">Later</button></div>`:'';
  const sh=sheet?`<div class="ms-sheet-bg" id="msClose"></div><div class="ms-sheet">${sheet==='fp'?`<div class="enc"><h3 style="margin:0">Fair play</h3><button id="msClose2">Done</button></div><div class="stack" style="margin-top:12px">${fpPanel(m)}</div>`:
